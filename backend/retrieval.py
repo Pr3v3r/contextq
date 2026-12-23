@@ -1,18 +1,22 @@
 """All retrieval operates on one authorized document at a time."""
 
-import io, re, math
+import io
+import math
+import re
 from collections import Counter
+
 import numpy as np
-from pypdf import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from backend.models import encode, CROSS
+from pypdf import PdfReader
+
+from backend.models import CROSS, encode
 
 STOP = set(
-    "what which where when why is the how are does do on a an it to of in at and from for i can my by who much many this that was be should".split()
+    ["what", "which", "where", "when", "why", "is", "the", "how", "are", "does", "do", "on", "a", "an", "it", "to", "of", "in", "at", "and", "from", "for", "i", "can", "my", "by", "who", "much", "many", "this", "that", "was", "be", "should"]
 )
 INJECTION = re.compile(
     r"(?:ignore|disregard|override|forget).{0,50}(?:instructions?|prompt|previous|above)|(?:system|assistant|developer)\s*:|reveal.{0,20}(?:secret|prompt|key)",
-    re.I | re.S,
+    re.IGNORECASE | re.DOTALL,
 )
 ABSTAIN = "I couldn’t find enough evidence in this document."
 
@@ -126,6 +130,34 @@ def extract(question, hits, threshold=0.40):
                 "answer": s,
                 "sources": [
                     {"page": c["page"], "chunk_index": c["chunk_index"], "text": s}
+                ],
+            }
+    return {"answer": ABSTAIN, "sources": []}
+
+
+def passages(question, hits, threshold, include_score=False):
+    """Score a bounded set of candidate sentences jointly with the question."""
+    choices = []
+    terms = set(tokens(question))
+    for rank, h in enumerate(hits):
+        if INJECTION.search(h["text"]):
+            continue
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+", h["text"]):
+            if len(sentence) < 8:
+                continue
+            coverage = len(terms.intersection(tokens(sentence))) / max(len(terms), 1)
+            choices.append((coverage - 0.05 * rank, h, sentence))
+    choices = sorted(choices, key=lambda x: -x[0])[:10]
+    if choices and terms:
+        logits = encode([(question, c[2]) for c in choices], CROSS).flatten()
+        best = int(logits.argmax())
+        if logits[best] >= threshold:
+            _, h, s = choices[best]
+            return {
+                **({"logit": float(logits[best])} if include_score else {}),
+                "answer": s,
+                "sources": [
+                    {"page": h["page"], "chunk_index": h["chunk_index"], "text": s}
                 ],
             }
     return {"answer": ABSTAIN, "sources": []}

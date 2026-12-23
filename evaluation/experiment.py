@@ -1,9 +1,15 @@
 """Run the dev grid before selecting a single configuration for test."""
 
-import json, hashlib, math, sys, time
+import hashlib
+import json
+import math
+import sys
+import time
 from pathlib import Path
+
 import numpy as np
-from backend.retrieval import encode, split, search, extract
+
+from backend.retrieval import encode, extract, search, split
 from evaluation.baseline import metadata
 
 DATA = Path("evaluation/campus.txt")
@@ -38,7 +44,14 @@ def grade(cases, rows, threshold):
     tp = fp = fn = 0
     for (q, gold, page), row in zip(cases, rows, strict=True):
         hits = row["hits"]
-        answer = extract(q, hits, threshold)
+        if "answer" in row:
+            answer = (
+                row["answer"]
+                if row["answer"].get("logit", -100) >= threshold
+                else {"answer": "", "sources": []}
+            )
+        else:
+            answer = extract(q, hits, threshold)
         abstained = not answer["sources"]
         row["predicted"] = answer
         if gold:
@@ -126,10 +139,10 @@ if __name__ == "__main__":
         ]
         thresholds = [0.35, 0.4, 0.45, 0.5, 0.55]
     elif part == "test":
-        from backend.selection import MODE, THRESHOLD
+        from backend.selection import MODE
 
         grid = [("dense", 700, 100), (MODE, 700, 100)]
-        thresholds = [THRESHOLD]
+        thresholds = [0.4]
     else:
         raise ValueError(part)
     print(

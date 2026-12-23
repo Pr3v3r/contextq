@@ -1,12 +1,18 @@
 """Local dense reference with original page markers and chunk settings."""
 
-import json, subprocess, platform, resource, hashlib
-from time import perf_counter
+import hashlib
+import json
+import platform
+import resource
+import subprocess
 from pathlib import Path
+from time import perf_counter
+
 import numpy as np
-from pypdf import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from backend.models import encode, SPECS, DENSE
+from pypdf import PdfReader
+
+from backend.models import DENSE, SPECS, encode
 from evaluation.history import cases, ranks, summary
 
 

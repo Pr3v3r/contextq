@@ -1,6 +1,10 @@
 """Read the original private fixtures as data, never execute or overwrite them."""
 
-import ast, hashlib, json, re, unicodedata
+import ast
+import hashlib
+import json
+import re
+import unicodedata
 from pathlib import Path
 
 
