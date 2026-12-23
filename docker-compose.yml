@@ -5,7 +5,6 @@ x-python: &python
   environment: &runtime
     DATABASE_URL: postgresql://contextq:${POSTGRES_PASSWORD:?run scripts/configure.py}@postgres/contextq
     REDIS_URL: redis://redis:6379/0
-    SERVICE_TOKEN: ${SERVICE_TOKEN:?}
     OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
   depends_on:
     postgres: {condition: service_healthy}
@@ -13,7 +12,7 @@ x-python: &python
     migrate: {condition: service_completed_successfully}
 services:
   postgres:
-    image: postgres:15
+    image: postgres:15@sha256:c687464d7fa61dbfe1282708d9a9c54ce1ec7000bcc517b0aa382af17464a16a
     environment:
       POSTGRES_USER: contextq
       POSTGRES_DB: contextq
@@ -24,7 +23,7 @@ services:
       interval: 3s
       retries: 20
   redis:
-    image: redis:7.4-alpine
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: redis-server --appendonly yes
     volumes: [broker:/data]
     healthcheck:
@@ -47,6 +46,7 @@ services:
     <<: *python
     environment:
       <<: *runtime
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     healthcheck:
@@ -67,6 +67,10 @@ services:
       LOCAL_DEMO_SECRET: ${LOCAL_DEMO_SECRET:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      retries: 12
     depends_on:
       api: {condition: service_healthy}
 volumes:

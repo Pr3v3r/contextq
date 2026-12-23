@@ -1,7 +1,5 @@
 "use client";
 
-
-
 export default function ThemeToggle() {
   const toggle = () => {
     const newDark = !document.documentElement.classList.contains("dark");
@@ -18,8 +16,8 @@ export default function ThemeToggle() {
       style={{ "--duration": "500ms" } as React.CSSProperties}
     >
       <svg
-width="1.75em"
-height="1.75em"
+        width="1.75em"
+        height="1.75em"
         viewBox="0 0 32 32"
         aria-hidden="true"
         fill="currentColor"

@@ -26,7 +26,6 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
   const selectDoc = (documentId: string, filename: string) => {
     const doc = { documentId, filename };
     setSelectedDoc(doc);
-
   };
 
   const clearDoc = () => {
@@ -42,38 +41,45 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
   const handleUploadClick = () => {
     clearDoc();
     setTimeout(() => {
-      document.getElementById("upload-zone")?.scrollIntoView({ behavior: "smooth" });
+      document
+        .getElementById("upload-zone")
+        ?.scrollIntoView({ behavior: "smooth" });
     }, 100);
   };
 
   return (
     <div className="flex min-h-screen bg-background font-sans">
       <Sidebar
-        onDelete={(id)=>{if(id===selectedDoc?.documentId)clearDoc()}}
+        onDelete={(id) => {
+          if (id === selectedDoc?.documentId) clearDoc();
+        }}
         onSelectDocument={selectDoc}
         selectedDocumentId={selectedDoc?.documentId ?? null}
         onUploadClick={handleUploadClick}
       />
-      
+
       <main className="min-w-0 flex-1 flex flex-col min-h-screen h-screen overflow-hidden relative">
-        
         {/* Global Top Navigation for User Profile */}
         <div className="absolute top-4 right-6 z-50">
           <div className="relative">
-            <button 
+            <button
               onClick={() => setIsProfileOpen(!isProfileOpen)}
               className="flex items-center gap-2 hover:bg-surface border border-transparent hover:border-border/50 px-3 py-1.5 rounded-full transition-all cursor-pointer"
             >
               <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-medium text-sm border border-primary/20">
                 {firstName.charAt(0).toUpperCase()}
               </div>
-              <span className="text-sm font-medium text-foreground hidden sm:block">{firstName} ▾</span>
+              <span className="text-sm font-medium text-foreground hidden sm:block">
+                {firstName} ▾
+              </span>
             </button>
 
             {isProfileOpen && (
               <div className="absolute right-0 mt-2 w-48 bg-background border border-border/60 rounded-xl shadow-xl overflow-hidden py-1">
                 <div className="px-4 py-2 border-b border-border/40 mb-1">
-                  <p className="text-xs text-muted truncate">{session?.user?.email}</p>
+                  <p className="text-xs text-muted truncate">
+                    {session?.user?.email}
+                  </p>
                 </div>
                 <button
                   onClick={handleSignOut}
@@ -89,7 +95,7 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
         {selectedDoc ? (
           <div className="flex flex-col h-full">
             {/* Improved Document Header */}
-            <div className="px-6 py-4 border-b border-border/50 bg-background/80 backdrop-blur-md flex items-center gap-4 shrink-0 pr-32">
+            <div className="pl-16 md:pl-6 py-4 border-b border-border/50 bg-background/80 backdrop-blur-md flex items-center gap-4 shrink-0 pr-32">
               <button
                 onClick={clearDoc}
                 className="w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-border/50 text-muted hover:text-foreground hover:border-border transition-all cursor-pointer"
@@ -98,14 +104,18 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
               </button>
               <div className="flex-1 min-w-0">
                 <h2 className="font-semibold text-foreground truncate flex items-center gap-2">
-                  <span className="text-primary">📄</span> {selectedDoc.filename}
+                  <span className="text-primary">📄</span>{" "}
+                  {selectedDoc.filename}
                 </h2>
-                <p className="text-xs text-muted mt-0.5">PDF Document • Ready to chat</p>
+                <p className="text-xs text-muted mt-0.5">
+                  PDF document · Check the source before relying on a result
+                </p>
               </div>
             </div>
-            
+
             <div className="flex-1 overflow-hidden">
               <ChatInterface
+                sample={selectedDoc.filename === "Campus guide.pdf"}
                 documentId={selectedDoc.documentId}
                 key={selectedDoc.documentId}
               />
@@ -114,22 +124,29 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
         ) : (
           <div className="flex-1 overflow-y-auto">
             <div className="flex flex-col items-center justify-center min-h-full p-4 md:p-8 gap-10 max-w-4xl mx-auto pt-24 pb-12">
-              
               <div className="text-center space-y-3">
-                <h1 style={{ fontFamily: "'Instrument Serif', serif" }} className="text-4xl md:text-5xl font-normal text-foreground">
+                <h1
+                  style={{ fontFamily: "'Instrument Serif', serif" }}
+                  className="text-4xl md:text-5xl font-normal text-foreground"
+                >
                   Welcome back, {firstName}
                 </h1>
                 <p className="text-muted text-sm md:text-base">
-                  Choose a text PDF (4 MiB, 120 pages max). Ask a factual question and check the cited page. Avoid sensitive files.
+                  Choose a text PDF (4 MiB, 120 pages max). Ask a factual
+                  question and check the cited page. Avoid sensitive files.
                 </p>
               </div>
 
-              <div id="upload-zone" className="w-full max-w-2xl bg-surface/30 border border-border/40 rounded-3xl p-6 md:p-8 shadow-sm">
-                <UploadSection onUploadComplete={(data) => {
-                  selectDoc(data.document_id, data.filename);
-                }} />
+              <div
+                id="upload-zone"
+                className="w-full max-w-2xl bg-surface/30 border border-border/40 rounded-3xl p-6 md:p-8 shadow-sm"
+              >
+                <UploadSection
+                  onUploadComplete={(data) => {
+                    selectDoc(data.document_id, data.filename);
+                  }}
+                />
               </div>
-
             </div>
           </div>
         )}

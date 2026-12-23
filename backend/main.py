@@ -119,9 +119,19 @@ def service(authorization: str = Header("")):
         raise HTTPException(401, "unauthorized")
 
 
-def owner(x_owner: str = Header(""), _=Depends(service)):
+def owner(request: Request, x_owner: str = Header(""), _=Depends(service)):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", x_owner):
         raise HTTPException(401, "unauthorized")
+    # Shared, fixed-minute budgets for expensive public operations. /query is internal.
+    route = request.scope["route"].path
+    if route in {"/process-pdf", "/ask", "/ask-stream"}:
+        bucket, limit = ("upload", 20) if route == "/process-pdf" else ("answer", 60)
+        uid = hashlib.sha256(x_owner.encode()).hexdigest()
+        key = f"budget:{bucket}:{uid}:{int(time.time()) // 60}"
+        with cache.pipeline() as tx:
+            count, _ = tx.incr(key).expire(key, 120).execute()
+        if count > limit:
+            raise HTTPException(429, "rate_limited", headers={"Retry-After": "60"})
     return x_owner
 
 

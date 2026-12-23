@@ -5,7 +5,7 @@ import ClientDashboard from "./ClientDashboard";
 export default async function DashboardPage() {
   // 1. Securely check auth on the server
   const session = await auth();
-  
+
   // 2. If they aren't logged in, redirect them before rendering anything
   if (!session?.user?.id) {
     redirect("/login");
