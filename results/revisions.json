@@ -1,0 +1,42 @@
+{
+  "eda13c3eb9f2293d12fcaa049822d290d1122d29": {
+    "published": "099c847018b6a2db6e72285a14de77f7c61a97d3",
+    "tree": "cbfbf642c10df822fc736b31be9b2615f2a07a19",
+    "subject": "Audit initial stack and freeze corrected scoring and offline dense reference"
+  },
+  "629c29254a13c3c6c57e445e081524c097b8bdd9": {
+    "published": "17249be975078e38654ce9f3c346ca09c05a26ab",
+    "tree": "55e8e50f32571b30fa014fafa73ea25b055c29e0",
+    "subject": "Pin compatible tokenizer API and include PDF font support"
+  },
+  "93f5b12f2bf6a2532b1587597cda85057678ebe8": {
+    "published": "54b82dfb0f38a544e054ae608a7a19f7de749782",
+    "tree": "53a4b5935c46ad7c7859d6069ca9b6a3d442de14",
+    "subject": "Record fresh dense baseline and pin document-disjoint retrieval experiments"
+  },
+  "c069111b7bcb0294251acedb730a4f916f9df8b6": {
+    "published": "400dff548cd0f8e3704674959724e525672d69b7",
+    "tree": "0bdb970f917b379ee92377d44930a6cd3f4fa046",
+    "subject": "Freeze hybrid retrieval and sentence reranking threshold on development data"
+  },
+  "b03efefe1fa08dd0a946005ca7ef66ff48f5b302": {
+    "published": "1fc9c2bd6d229777cf50fdf1242e8dff3bc1e17f",
+    "tree": "c0a872cce82ed65c6a52d8784abc12ab02265b39",
+    "subject": "Ship authenticated PDF jobs, private persistent retrieval and cited streaming chat"
+  },
+  "f61ec903ec10850901ad902f9d86fb7b092333a2": {
+    "published": "6aa88f06e4258ab79531be9ed9b4566b10d0313f",
+    "tree": "6d47818ca48ee18df0c9f62a9403287bcccc7d9d",
+    "subject": "Measure Docker upload and answer latency and add controlled retrieval load harness"
+  },
+  "539ed1dde10a44ef20a0bfd2241163af40289ad7": {
+    "published": "91e3a76917f3c9c13734cd3249b896196cffd556",
+    "tree": "51b3e51f143f5f80041c092d45481f6bac003f97",
+    "subject": "Add restart drill, private domain comparison and aggregate usage reporting"
+  },
+  "b4d13300bcda4fbe5ee35b9901e306cc6281496f": {
+    "published": "db189f1796c39e8f10d19f5d69d10a71a824ada1",
+    "tree": "a44a62381fa2a8abeb87233642626a02c18c6ed0",
+    "subject": "Preserve private-corpus scores, recovery and k6 data and gate releases with stack tests"
+  }
+}
