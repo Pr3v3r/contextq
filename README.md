@@ -21,10 +21,10 @@ The first build downloads dependencies and two checksum-verified models. The loc
 
 | Question | Measured result |
 |---|---|
-| Can it find the evidence? | On 18 private manual questions, complete Hit@5 rose from 13/18 with the fresh local dense reference to 16/18 with page-aware hybrid retrieval. The corrected historical Gemini run scored 17/18. |
-| Does the selected quote answer the question? | On 48 held-out synthetic answerable questions, 32 baseline vs 45 selected answers matched the annotated phrase and page. The final model abstained on 6/12 unsupported questions. |
+| Can it find the evidence? | On 18 private manual questions, page-based dense retrieval found all evidence in the top five for 12/18 and hybrid for 16/18. The joined dense reference scored 13/18 and corrected archived results scored 17/18. |
+| Does the selected quote answer the question? | On 48 held-out synthetic answerable questions, 45 local extracts matched the annotated phrase and page. Counting 6/12 correct refusals gives 51/60 overall. No LLM generation was tested. |
 | How long does it take? | Median 10 ms to acknowledge and 948 ms to finish indexing 10 small sample PDFs. Median 200 ms per completed answer across 30 local extractive streams. |
-| Does the worker recover? | In one outage drill two identical submissions produced one job. It became searchable 4.87 s after worker start and survived API restart. |
+| Does the worker recover? | After a worker was killed mid-job, a replacement finished on attempt two in 182.17 s, including the lease wait. Page 110 remained searchable after restart. |
 
 Read the [benchmark report](docs/BENCHMARK_REPORT.md) and [raw observations](results/) before quoting these numbers. The app can return an irrelevant quote. Always check the page. No paid provider, production load or real-user adoption is represented here.
 
