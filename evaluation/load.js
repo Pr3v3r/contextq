@@ -3,7 +3,7 @@ import http from "k6/http";
 import { check } from "k6";
 
 export const options = {
-  vus: Number(__ENV.CLIENTS), duration:"6s", gracefulStop:"20s",
+  vus: Number(__ENV.CLIENTS), duration:"6s",
   summaryTrendStats:["avg","min","med","max","p(95)","p(99)"],
   thresholds:{ checks:["rate>0.99"] },
 };

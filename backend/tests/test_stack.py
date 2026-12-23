@@ -102,11 +102,20 @@ def test_invalid(account):
 
 
 def test_retry(account, monkeypatch):
-    key = jobs.register(
-        account.headers["X-Owner"],
-        "test.pdf",
-        pdf(["A sentence about public transit."]),
-    )["id"]
+    # Reserve before making the job visible to the real dispatcher.
+    key = str(uuid.uuid4())
+    with jobs.pool().connection() as db:
+        db.execute(
+            """INSERT INTO "Document"
+          (id,"documentId","userId",filename,"totalChunks",state,payload,deadline)
+          VALUES (%s,%s,%s,'test.pdf',0,'queued',%s,now()+interval '30 seconds')""",
+            (
+                key,
+                key,
+                account.headers["X-Owner"],
+                pdf(["A sentence about public transit."]),
+            ),
+        )
 
     def fail(_):
         raise RuntimeError()

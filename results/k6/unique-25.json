@@ -1,0 +1,198 @@
+{
+  "metrics": {
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.000583,
+        "med": 0.002583,
+        "max": 4.520167,
+        "p(95)": 0.008625,
+        "p(99)": 4.3135578,
+        "avg": 0.10103000593471799
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 149.13669834124602,
+        "min": 50.599042,
+        "med": 144.681792,
+        "max": 333.345791,
+        "p(95)": 236.26958349999992,
+        "p(99)": 299.4370119
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 1168176,
+        "rate": 192249.31762346602
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 25,
+        "min": 25,
+        "max": 25
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 50.599042,
+        "med": 144.681792,
+        "max": 333.345791,
+        "p(95)": 236.26958349999992,
+        "p(99)": 299.4370119,
+        "avg": 149.13669834124602
+      }
+    },
+    "http_req_sending": {
+      "contains": "time",
+      "values": {
+        "avg": 0.021697614243323442,
+        "min": 0.002583,
+        "med": 0.011625,
+        "max": 1.603916,
+        "p(95)": 0.035062499999999996,
+        "p(99)": 0.17582499999999998
+      },
+      "type": "trend"
+    },
+    "http_req_waiting": {
+      "values": {
+        "min": 50.223959,
+        "med": 141.101291,
+        "max": 332.046417,
+        "p(95)": 234.4529375,
+        "p(99)": 297.3936455,
+        "avg": 146.2523926706231
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1011,
+        "rate": 166.38251437910398
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 21.8008625,
+        "avg": 2.862608056379819,
+        "min": 0.011208,
+        "med": 1.49975,
+        "max": 30.949,
+        "p(95)": 10.087145999999999
+      }
+    },
+    "iteration_duration": {
+      "values": {
+        "avg": 149.47674681503474,
+        "min": 50.67925,
+        "med": 144.78875,
+        "max": 333.412833,
+        "p(95)": 238.29466699999992,
+        "p(99)": 299.9494794
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_reqs": {
+      "contains": "default",
+      "values": {
+        "count": 1011,
+        "rate": 166.38251437910398
+      },
+      "type": "counter"
+    },
+    "http_req_failed": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 1011
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 347173,
+        "rate": 57135.03132001648
+      }
+    },
+    "vus": {
+      "values": {
+        "value": 25,
+        "min": 25,
+        "max": 25
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "http_req_connecting": {
+      "contains": "time",
+      "values": {
+        "avg": 0.005156939663699308,
+        "min": 0,
+        "med": 0,
+        "max": 1.167541,
+        "p(95)": 0,
+        "p(99)": 0.09927949999999996
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 1011,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    }
+  },
+  "duration_ms": 6076.359669,
+  "metadata": {
+    "commit": "f61ec903ec10850901ad902f9d86fb7b092333a2",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 141443072,
+    "utc": "2026-12-23T05:52:08.514411+00:00"
+  },
+  "clients": 25,
+  "mode": "unique",
+  "sample": "contextq2-api-1 574.36% 354.1MiB / 5.786GiB\ncontextq2-redis-1 3.46% 10.93MiB / 5.786GiB\ncontextq2-postgres-1 14.26% 41.37MiB / 5.786GiB",
+  "exit": 0
+}

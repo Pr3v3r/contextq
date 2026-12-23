@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "commit": "539ed1dde10a44ef20a0bfd2241163af40289ad7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 141312000,
+    "utc": "2026-12-23T05:53:14.861721+00:00"
+  },
+  "ack_ms": 37.14283398585394,
+  "from_worker_start_ms": 4872.551792010199,
+  "total_ms": 6971.681333961897,
+  "attempts": 1,
+  "duplicate_same_job": true,
+  "post_api_restart_answer": true
+}
