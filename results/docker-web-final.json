@@ -1,0 +1,384 @@
+{
+  "metadata": {
+    "commit": "f5f9924becf4915d774e1ee39dc048448e358d9e",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 141524992,
+    "utc": "2026-12-23T06:05:10.805367+00:00"
+  },
+  "provider": "extractive",
+  "jobs": [
+    {
+      "bytes": 13493,
+      "ack_ms": 16.78433403139934,
+      "completion_ms": 944.7237499989569,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 9.01174999307841,
+      "completion_ms": 1048.2523750397377,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 10.318125016056001,
+      "completion_ms": 934.7839580150321,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 10.665542038623244,
+      "completion_ms": 1067.5127500435337,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 12.420582992490381,
+      "completion_ms": 932.2921669809148,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 9.529583039693534,
+      "completion_ms": 1050.8822500123642,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 9.184832975734025,
+      "completion_ms": 941.4783749962226,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 11.40100002521649,
+      "completion_ms": 930.0845410325564,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 8.730583009310067,
+      "completion_ms": 1054.0514580206946,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    },
+    {
+      "bytes": 13493,
+      "ack_ms": 10.580750007648021,
+      "completion_ms": 950.6775420159101,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    }
+  ],
+  "answers": [
+    {
+      "first_text_ms": 301.25629098620266,
+      "complete_ms": 303.1180829857476,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 268.07504100725055,
+      "complete_ms": 270.5642909859307,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 232.11674997583032,
+      "complete_ms": 233.2768330234103,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 207.22537499386817,
+      "complete_ms": 208.16525002010167,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 218.23649998987094,
+      "complete_ms": 219.32654094416648,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 205.07600001292303,
+      "complete_ms": 206.3118750229478,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 216.06499998597428,
+      "complete_ms": 217.32504101237282,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 233.47579198889434,
+      "complete_ms": 237.35583300003782,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 199.8309579794295,
+      "complete_ms": 201.0699160164222,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 0
+    },
+    {
+      "first_text_ms": 237.7548330114223,
+      "complete_ms": 238.92720800358802,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 0
+    },
+    {
+      "first_text_ms": 184.29845798527822,
+      "complete_ms": 185.21179200615734,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 189.11483394913375,
+      "complete_ms": 189.81712497770786,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 189.78937499923632,
+      "complete_ms": 190.73533301707357,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 187.07629095297307,
+      "complete_ms": 188.85129096452147,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 181.2927499995567,
+      "complete_ms": 182.51458299346268,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 182.55620799027383,
+      "complete_ms": 184.2458329629153,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 178.6142920027487,
+      "complete_ms": 178.7700830027461,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 185.37983298301697,
+      "complete_ms": 186.7843329673633,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 206.69474999886006,
+      "complete_ms": 208.89062504284084,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 0
+    },
+    {
+      "first_text_ms": 174.19720900943503,
+      "complete_ms": 175.22666696459055,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 183.04037500638515,
+      "complete_ms": 183.91658301698044,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 182.67220800044015,
+      "complete_ms": 183.21941699832678,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 193.5574159724638,
+      "complete_ms": 194.64229099685326,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 190.61774999136105,
+      "complete_ms": 191.7890000040643,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 198.51566600846127,
+      "complete_ms": 199.61658300599083,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 218.19995797704905,
+      "complete_ms": 219.02212494751438,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 200.52249997388572,
+      "complete_ms": 201.42574998317286,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 198.42458300990984,
+      "complete_ms": 199.39370802603662,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 301.68941599549726,
+      "complete_ms": 304.56558300647885,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 0
+    },
+    {
+      "first_text_ms": 207.3350829887204,
+      "complete_ms": 208.48062500590459,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 0
+    }
+  ],
+  "percentiles": {
+    "ack_ms": [
+      10.449437511852011,
+      14.820646063890303
+    ],
+    "completion_ms": [
+      947.7006460074335,
+      1061.455168633256
+    ],
+    "first_text_ms": [
+      199.1733119939454,
+      286.3247284956741
+    ],
+    "complete_ms": [
+      200.34324951120652,
+      288.4688765858299
+    ]
+  },
+  "serial_docs_s": 1.014740200769894
+}

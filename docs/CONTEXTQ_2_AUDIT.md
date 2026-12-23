@@ -17,3 +17,9 @@ The public main branch was clean except for six untracked private inputs. Origin
 ## Deployment observations
 
 Configured frontend and Render /health each returned HTTP 200 (1.861094 s and 33.965587 s respectively, single curl observation). GitHub production deployment metadata points to 30fcf2f. A slow wake and loss of process memory are consistent with symptoms. Health does not touch the provider, DB or index. No authenticated production upload was attempted. Provider quota, exact cause, storage ACLs and deployed environment settings remain unverified. Cached local Docker image reported chromadb 1.5.9, google-genai 2.28.0, pypdf 6.19.0 and langchain-text-splitters 1.1.3. Its versions cannot establish those used for historical runs.
+
+## Follow-up
+
+The linked Vercel project reported Ready. A limited recent error-level log query yielded no diagnostic event. Render account access was unavailable in the connected tooling. The old frontend still targets the old backend. A public branch alone cannot repair that environment. The [deployment checklist](DEPLOYMENT.md) describes the required migration.
+
+The initial npm production audit returned 21 advisories including five critical. Updated Next.js, Auth.js and supporting libraries, removed unused dependencies and pinned compatible transitive effect and mysql2 releases. The subsequent full npm audit reported zero advisories at the time of the check. See [audit counts](../results/npm-audit.json). Dependency advisories change. These results do not constitute a penetration test or a complete Python dependency security review. The final Docker build succeeded with warnings about the deprecated ESLint 9 line and a Next compiler fallback to WebAssembly on Linux arm64.

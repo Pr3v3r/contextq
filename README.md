@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ContextQ
 
-## Getting Started
+Ask a question about a PDF, read a matching passage and check its page. ContextQ runs on a laptop with a local search model and a second model that selects evidence. The default setup needs no inference API key.
 
-First, run the development server:
+**Verified locally** on an 8 GB Apple M1 with a production Next.js build, PostgreSQL, Redis and a Celery worker. Public backend cutover and student adoption remain open. [Verification workflow](https://github.com/Pr3v3r/contextq/actions/workflows/verify.yml) · [Engineering progress](docs/CONTEXTQ_2_PROGRESS.md)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Try it
+
+With Docker Compose v2 and Python 3 available, run from the repository root on branch `contextq-2`.
+
+```sh
+scripts/stack build web api
+scripts/stack up -d --no-build --wait
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000/login](http://localhost:3000/login), choose **Open local study space**, then **Try the sample campus guide**. Ask “How many books may I borrow from the library?” Expand the page reference and mark whether the result helped. Sign out from the profile menu. Stop with `scripts/stack stop`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The first build downloads dependencies and two checksum-verified models. The local demo is a shared account on loopback. Use sample material only. Hosted deployments require separate Google OAuth configuration. Text PDFs up to 4 MiB and 120 pages are supported, subject to extraction limits. Scanned images require OCR elsewhere.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Results
 
-## Learn More
+| Question | Measured result |
+|---|---|
+| Can it find the evidence? | On 18 private manual questions, complete Hit@5 rose from 13/18 with the fresh local dense reference to 16/18 with page-aware hybrid retrieval. The corrected historical Gemini run scored 17/18. |
+| Does the selected quote answer the question? | On 48 held-out synthetic answerable questions, 32 baseline vs 45 selected answers matched the annotated phrase and page. The final model abstained on 6/12 unsupported questions. |
+| How long does it take? | Median 10 ms to acknowledge and 948 ms to finish indexing 10 small sample PDFs. Median 200 ms per completed answer across 30 local extractive streams. |
+| Does the worker recover? | In one outage drill two identical submissions produced one job. It became searchable 4.87 s after worker start and survived API restart. |
 
-To learn more about Next.js, take a look at the following resources:
+Read the [benchmark report](docs/BENCHMARK_REPORT.md) and [raw observations](results/) before quoting these numbers. The app can return an irrelevant quote. Always check the page. No paid provider, production load or real-user adoption is represented here.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```mermaid
+flowchart LR
+    Browser -->|session cookie| Web[Next.js and Auth.js]
+    Web -->|identity and history| DB[(PostgreSQL)]
+    Web -->|service token and verified owner| API[FastAPI]
+    API -->|document status and vectors| DB
+    API -->|work IDs and ranking cache| R[(Redis)]
+    R --> Worker[Celery worker]
+    Worker -->|chunks and embeddings| DB
+    API --> Search[Local MiniLM and BM25]
+    Search --> Select[Sentence reranker]
+    Select -. explicit opt-in .-> G[Gemini]
+    API -->|SSE| Web
+```
 
-## Deploy on Vercel
+## Engineering notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Audit](docs/CONTEXTQ_2_AUDIT.md) and [decisions](docs/ARCHITECTURE_DECISIONS.md) cover failure modes, trade-offs and request flows.
+- [Deployment and reproduction](docs/DEPLOYMENT.md) covers local tests, operator checks, release gates and the student pilot.
+- [API contract](docs/API.md) covers access boundaries, jobs, streaming and errors.
+- [Study guide](docs/STUDY_GUIDE.md) maps the code and includes debugging exercises and interview questions.
+- [Portfolio case study and demo](docs/PORTFOLIO.md) and [resume evidence](docs/RESUME_EVIDENCE.md) distinguish measured results from open work.
+- [Original learning log](docs/SESSION_LOG.md) describes earlier implementation decisions. The original implementation remains at commit 30fcf2f.
