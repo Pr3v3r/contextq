@@ -2,7 +2,7 @@
 
 Ask a question about a PDF, read a matching passage and check its page. ContextQ runs on a laptop with a local search model and a second model that selects evidence. The default setup needs no inference API key.
 
-**Development closed; public deployment deferred indefinitely.** The project is handed over as a locally runnable 2.0 stack, verified on an 8 GB Apple M1 with a production Next.js build, PostgreSQL, Redis and a Celery worker. Local inference is enabled and no Gemini API key is required. Genuine student participation will only be measured through an optional local pilot — no hosted deployment or adoption has been claimed. [Verification workflow](https://github.com/Pr3v3r/contextq/actions/workflows/verify.yml) · [Engineering progress](docs/CONTEXTQ_2_PROGRESS.md)
+**Gemini restoration implemented; live validation pending. Public deployment deferred.** The project is handed over as a locally runnable 2.0 stack, verified on an 8 GB Apple M1 with a production Next.js build, PostgreSQL, Redis and a Celery worker. Gemini generation is the default; configure a key before asking document questions. Explicit extractive mode remains available. Genuine student participation will only be measured through an optional local pilot — no hosted deployment or adoption has been claimed. [Verification workflow](https://github.com/Pr3v3r/contextq/actions/workflows/verify.yml) · [Engineering progress](docs/CONTEXTQ_2_PROGRESS.md)
 
 ## Start locally (one command)
 
@@ -15,6 +15,8 @@ scripts/demo
 Open [http://localhost:3000/login](http://localhost:3000/login) and choose **Open local study space**. The application URL is **http://localhost:3000**.
 
 For a quick first run: choose **Try the sample campus guide**, ask “How many books may I borrow from the library?”, expand the page reference and mark whether the result helped. Ask an unrelated question to see an abstention. Stop with `scripts/stack stop`.
+
+Configure Gemini once with `python3 scripts/gemini-setup.py` (confirmed free-tier key, never paste it into chat). Then run `scripts/demo`. Relevant document passages and recent chat context are sent to Google in Gemini mode. To use offline extraction explicitly, set `ANSWER_MODE=extractive` in `.local/stack.env` and restart.
 
 The first build downloads dependencies and two checksum-verified models. `scripts/demo` creates `.local/stack.env` once with unique random secrets (mode 0600) and starts the whole stack with `--wait`; it never reads the legacy `.env` files. The local demo is one shared account bound to `127.0.0.1` only. Use non-sensitive text PDFs only; scanned images require OCR elsewhere. Text PDFs up to 4 MiB and 120 pages are supported, subject to extraction limits.
 

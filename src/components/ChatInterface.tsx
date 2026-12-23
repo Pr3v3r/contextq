@@ -111,7 +111,7 @@ export default function ChatInterface({
             break;
           }
           const event = JSON.parse(data);
-          if (event.error) throw Error();
+          if (event.error) throw new Error(event.error);
           reply = event.id
             ? { ...reply, id: event.id, sources: event.sources }
             : { ...reply, content: reply.content + event.text };
@@ -119,11 +119,25 @@ export default function ChatInterface({
         }
       }
       if (!complete || !reply.id) throw Error();
-    } catch {
+    } catch (error) {
       if (!controller.signal.aborted) {
+        const messages: Record<string, string> = {
+          gemini_quota: "Gemini quota reached. Try again later.",
+          gemini_not_configured:
+            "Gemini is not configured. Ask the operator to configure the API key.",
+          gemini_auth:
+            "Gemini authorization failed. Check the API configuration.",
+          gemini_unavailable: "Gemini is temporarily unavailable. Try again.",
+          invalid_citations:
+            "The answer could not be verified against the retrieved pages. Try rephrasing.",
+          incomplete_generation:
+            "The answer was cut short. Check history before retrying.",
+        };
         render({
           role: "assistant",
-          content: "The answer was interrupted. Check history before retrying.",
+          content:
+            messages[error instanceof Error ? error.message : ""] ||
+            "The answer was interrupted. Check history before retrying.",
         });
         setInput(question);
       }
@@ -142,11 +156,10 @@ export default function ChatInterface({
         {!messages.length && (
           <div className="m-auto text-center max-w-md">
             <h2 className="text-xl mb-2">
-              {busy ? "Loading…" : "Find a passage in your PDF"}
+              {busy ? "Loading…" : "Study your PDF"}
             </h2>
             <p className="text-muted text-sm">
-              Ask about a specific fact. Open the page reference to check the
-              evidence. Answers can miss details.
+              Ask questions, request summaries or follow up. Check the cited pages before relying on answers. Gemini mode sends relevant document passages to Google.
             </p>
             {sample && !busy && (
               <button

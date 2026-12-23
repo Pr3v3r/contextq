@@ -47,6 +47,7 @@ services:
     environment:
       <<: *runtime
       SERVICE_TOKEN: ${SERVICE_TOKEN:?}
+      ANSWER_MODE: ${ANSWER_MODE:-gemini}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     healthcheck:

@@ -22,7 +22,14 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.answers import generate
+from backend.answers import (
+    AnswerError,
+    generate,
+    greeting,
+    mode,
+    retrieval_question,
+    summary_request,
+)
 from backend.jobs import STATUS, cache, dispatch, pool, queue, register
 from backend.models import CROSS, DENSE, load
 from backend.retrieval import search
@@ -62,8 +69,8 @@ async def sweeper():
 async def lifespan(app):
     if len(os.getenv("SERVICE_TOKEN", "")) < 32:
         raise RuntimeError("Set SERVICE_TOKEN (32+ chars)")
-    if os.getenv("GEMINI_MODEL") and not os.getenv("GEMINI_API_KEY"):
-        raise RuntimeError("Missing Gemini key")
+    if mode() not in {"gemini", "extractive"}:
+        raise RuntimeError("Invalid ANSWER_MODE")
     load(DENSE)
     load(CROSS)
     task = asyncio.create_task(sweeper())
@@ -239,13 +246,47 @@ def query(q: Question, user: Owner):
     return {"chunks": retrieve(q, user)[1]}
 
 
-def answer_events(q, user, key, found):
+def prepare_answer(q, user):
+    row = owned(user, q.document_id, "id,state,version")
+    if row["state"] != "ready" or row["version"] != INDEX_VERSION:
+        raise HTTPException(409, "not_indexed")
+    history = []
+    if mode() == "gemini":
+        with pool().connection() as db:
+            history = list(
+                reversed(
+                    db.execute(
+                        'SELECT role,left(content,1200) AS content FROM "Message" WHERE "userId"=%s AND "documentId"=%s ORDER BY "createdAt" DESC LIMIT 6',
+                        (user, row["id"]),
+                    ).fetchall()
+                )
+            )
+        if greeting(q.question):
+            return row["id"], [], history
+    key, found = retrieve(
+        q.model_copy(update={"question": retrieval_question(q.question, history)}), user
+    )
+    if mode() == "gemini" and summary_request(q.question) and q.page is None:
+        chunks = owned(user, q.document_id, "chunks")["chunks"]
+        indices = list(
+            dict.fromkeys(
+                int(i) for i in np.linspace(0, len(chunks) - 1, min(20, len(chunks)))
+            )
+        )
+        merged = {h["chunk_index"]: h for h in found}
+        for i in indices:
+            merged.setdefault(i, dict(chunks[i], chunk_index=i))
+        found = list(merged.values())
+    return key, found, history
+
+
+def answer_events(q, user, key, found, history=()):
     with (
         seconds.labels("answer").time(),
         tracer.start_span("answer", record_exception=False),
     ):
         text = ""
-        for event in generate(q.question, found):
+        for event in generate(q.question, found, history, summary_request(q.question)):
             if "text" in event:
                 text += event["text"]
                 yield event
@@ -283,19 +324,26 @@ def answer_events(q, user, key, found):
 
 @app.post("/ask")
 def ask(q: Question, user: Owner):
-    events = list(answer_events(q, user, *retrieve(q, user)))
+    try:
+        events = list(answer_events(q, user, *prepare_answer(q, user)))
+    except AnswerError as exc:
+        raise HTTPException(
+            429 if str(exc) == "gemini_quota" else 503, str(exc)
+        ) from None
     return {"answer": "".join(e.get("text", "") for e in events), **events[-1]}
 
 
 @app.post("/ask-stream")
 def stream(q: Question, user: Owner):
-    key, found = retrieve(q, user)
+    key, found, history = prepare_answer(q, user)
 
     def frames():
         try:
-            for event in answer_events(q, user, key, found):
+            for event in answer_events(q, user, key, found, history):
                 yield "data: " + json.dumps(event) + "\n\n"
             yield "data: [DONE]\n\n"
+        except AnswerError as exc:
+            yield "data: " + json.dumps({"error": str(exc)}) + "\n\n"
         except Exception:
             log("answer_failed")
             yield 'data: {"error":"answer_failed"}\n\n'
