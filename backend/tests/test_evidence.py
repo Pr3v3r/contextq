@@ -70,3 +70,61 @@ def test_load():
             assert metrics["checks"]["values"]["fails"] == 0
             total += len(samples)
     assert total == 17215
+
+
+def test_selection_audit():
+    early = read("validation/preselection-dev.json")
+    dev = read("sentences-dev.json")
+    test = read("sentences-test.json")
+    for k in ["predictions", "grid", "split"]:
+        assert early[k] == dev[k]
+    assert early["metadata"]["utc"] < test["metadata"]["utc"]
+    data = read("validation/campus.json")["results"]
+    assert list(test["grid"]) == [str(data["threshold"])]
+    assert data["dataset"] == hashlib.sha256(DATA.read_bytes()).hexdigest()
+    _, cases = dataset("test")
+    counts = [0, 0, 0, 0]
+    for (q, gold, page), row in zip(cases, data["rows"], strict=True):
+        assert row["question"] == q and row["gold"] == gold
+        first = row["candidates"][0]
+        best = max(row["candidates"], key=lambda c: c["logit"])
+        text, meta = row["events"]
+        assert meta["usage"]["calls"] == 0
+        assert bool(meta["sources"]) == (best["logit"] >= data["threshold"])
+        if meta["sources"]:
+            assert text["text"] == best["text"] == meta["sources"][0]["text"]
+            assert meta["sources"][0]["page"] == best["page"]
+        if gold:
+
+            def correct(c):
+                return c["page"] == page and gold in c["text"]
+
+            counts[0] += correct(first)
+            counts[1] += correct(best)
+            counts[2] += bool(meta["sources"]) and correct(best)
+        else:
+            counts[3] += not meta["sources"]
+    assert counts == [35, 47, 45, 6]
+
+
+def test_ingestion_pairs():
+    import numpy as np
+
+    trials = read("validation/ingestion.json")
+    pairs = [p for p in trials["pairs"] if not p["warmup"]]
+    assert len(pairs) == len({p["pdf"] for p in pairs}) == 12
+    assert sum(p["order"][0] == "inline" for p in pairs) == 6
+    for p in pairs:
+        assert p["inline"]["vector_hash"] == p["async"]["vector_hash"]
+    for arm, stats in trials["arm_percentiles_ms"].items():
+        for k, percentiles in stats.items():
+            assert np.allclose(
+                np.percentile([p[arm][k] for p in pairs], [50, 95]), percentiles
+            )
+        for p in pairs:
+            r = p[arm]
+            assert r["attempts"] == 1 and r["chunks"] == 24
+            assert np.isclose(
+                r["queued_to_ready_ms"],
+                r["queued_to_claim_ms"] + r["claim_to_ready_ms"],
+            )

@@ -1,0 +1,916 @@
+{
+  "metadata": {
+    "commit": "93f5b12f2bf6a2532b1587597cda85057678ebe8",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 264667136,
+    "utc": "2026-12-23T05:43:25.477781+00:00"
+  },
+  "split": "dev",
+  "grid": {
+    "-6": {
+      "hit": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9895833333333334,
+      "ndcg5": 0.9923110365327387,
+      "correct": 0.9791666666666666,
+      "citation_precision": 0.8545454545454545,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.4166666666666667,
+        "f1": 0.5882352941176471
+      }
+    },
+    "-4": {
+      "hit": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9895833333333334,
+      "ndcg5": 0.9923110365327387,
+      "correct": 0.9583333333333334,
+      "citation_precision": 0.9019607843137255,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.8888888888888888,
+        "recall": 0.6666666666666666,
+        "f1": 0.7619047619047619
+      }
+    },
+    "-2": {
+      "hit": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9895833333333334,
+      "ndcg5": 0.9923110365327387,
+      "correct": 0.9583333333333334,
+      "citation_precision": 0.9583333333333334,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666
+      }
+    },
+    "0": {
+      "hit": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9895833333333334,
+      "ndcg5": 0.9923110365327387,
+      "correct": 0.8958333333333334,
+      "citation_precision": 0.9555555555555556,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 11,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.7333333333333333,
+        "recall": 0.9166666666666666,
+        "f1": 0.8148148148148148
+      }
+    },
+    "2": {
+      "hit": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9895833333333334,
+      "ndcg5": 0.9923110365327387,
+      "correct": 0.7708333333333334,
+      "citation_precision": 0.9736842105263158,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 11,
+        "fp": 11,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.9166666666666666,
+        "f1": 0.6470588235294118
+      }
+    },
+    "4": {
+      "hit": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9895833333333334,
+      "ndcg5": 0.9923110365327387,
+      "correct": 0.5625,
+      "citation_precision": 1.0,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 12,
+        "fp": 21,
+        "fn": 0,
+        "precision": 0.36363636363636365,
+        "recall": 1.0,
+        "f1": 0.5333333333333333
+      }
+    },
+    "6": {
+      "hit": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9791666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9895833333333334,
+      "ndcg5": 0.9923110365327387,
+      "correct": 0.2916666666666667,
+      "citation_precision": 1.0,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 12,
+        "fp": 34,
+        "fn": 0,
+        "precision": 0.2608695652173913,
+        "recall": 1.0,
+        "f1": 0.41379310344827586
+      }
+    }
+  },
+  "ms": [
+    129.87512501422316,
+    39.813000010326505,
+    37.7375420066528,
+    33.75300002517179,
+    35.27600003872067,
+    32.909874978940934,
+    34.70637497957796,
+    36.79316601483151,
+    32.16941701248288,
+    38.49016601452604,
+    29.67879199422896,
+    30.265417008195072,
+    32.221041969023645,
+    33.547792001627386,
+    32.52908296417445,
+    42.77875000843778,
+    28.684457996860147,
+    29.188791988417506,
+    31.556292029563338,
+    28.098458016756922,
+    33.12899998854846,
+    31.464792031329125,
+    34.60679203271866,
+    52.61683400021866,
+    31.327375036198646,
+    35.11333302594721,
+    32.41725004045293,
+    31.36716701555997,
+    29.103417007718235,
+    31.678666011430323,
+    34.13654200267047,
+    30.748417018912733,
+    33.832040964625776,
+    36.66429198347032,
+    36.9041669764556,
+    30.93666600761935,
+    31.946957984473556,
+    29.911916994024068,
+    32.42100001079962,
+    32.51920797629282,
+    28.400458046235144,
+    31.37462498852983,
+    28.69466703850776,
+    33.07325002970174,
+    31.879000016488135,
+    29.90158402826637,
+    30.2583749871701,
+    29.260916984640062,
+    30.498415988404304,
+    31.05066600255668,
+    32.01095899567008,
+    30.819249979685992,
+    35.823916958179325,
+    35.68345896201208,
+    37.30141598498449,
+    33.62287499476224,
+    33.024625037796795,
+    34.11624999716878,
+    32.614708004985005,
+    31.020291964523494
+  ],
+  "percentiles": [
+    32.41912502562627,
+    39.96128751023206
+  ],
+  "predictions": [
+    {
+      "logit": 5.080294132232666,
+      "answer": "The library opens its reading room at seven on weekdays.",
+      "sources": [
+        {
+          "page": 1,
+          "chunk_index": 0,
+          "text": "The library opens its reading room at seven on weekdays."
+        }
+      ]
+    },
+    {
+      "logit": 3.113605499267578,
+      "answer": "Library visitors must show a blue card at the desk.",
+      "sources": [
+        {
+          "page": 1,
+          "chunk_index": 0,
+          "text": "Library visitors must show a blue card at the desk."
+        }
+      ]
+    },
+    {
+      "logit": 5.308194637298584,
+      "answer": "Library members can take home twelve books at once.",
+      "sources": [
+        {
+          "page": 2,
+          "chunk_index": 1,
+          "text": "Library members can take home twelve books at once."
+        }
+      ]
+    },
+    {
+      "logit": 2.194248676300049,
+      "answer": "A library book loan lasts three weeks.",
+      "sources": [
+        {
+          "page": 2,
+          "chunk_index": 1,
+          "text": "A library book loan lasts three weeks."
+        }
+      ]
+    },
+    {
+      "logit": 2.2500061988830566,
+      "answer": "Library book renewals use the Cedar portal.",
+      "sources": [
+        {
+          "page": 3,
+          "chunk_index": 2,
+          "text": "Library book renewals use the Cedar portal."
+        }
+      ]
+    },
+    {
+      "logit": -1.4016354084014893,
+      "answer": "Return library books to the copper chute by the east steps.",
+      "sources": [
+        {
+          "page": 3,
+          "chunk_index": 2,
+          "text": "Return library books to the copper chute by the east steps."
+        }
+      ]
+    },
+    {
+      "logit": 5.73797607421875,
+      "answer": "A damaged library book costs nine credits to repair.",
+      "sources": [
+        {
+          "page": 4,
+          "chunk_index": 3,
+          "text": "A damaged library book costs nine credits to repair."
+        }
+      ]
+    },
+    {
+      "logit": 6.207280158996582,
+      "answer": "Library quiet study tables are upstairs in Maple Hall.",
+      "sources": [
+        {
+          "page": 4,
+          "chunk_index": 3,
+          "text": "Library quiet study tables are upstairs in Maple Hall."
+        }
+      ]
+    },
+    {
+      "logit": -7.613429069519043,
+      "answer": "The library opens its reading room at seven on weekdays.",
+      "sources": [
+        {
+          "page": 1,
+          "chunk_index": 0,
+          "text": "The library opens its reading room at seven on weekdays."
+        }
+      ]
+    },
+    {
+      "logit": -5.674594879150391,
+      "answer": "A damaged library book costs nine credits to repair.",
+      "sources": [
+        {
+          "page": 4,
+          "chunk_index": 3,
+          "text": "A damaged library book costs nine credits to repair."
+        }
+      ]
+    },
+    {
+      "logit": 8.244588851928711,
+      "answer": "The robotics workshop meets every Thursday night.",
+      "sources": [
+        {
+          "page": 5,
+          "chunk_index": 4,
+          "text": "The robotics workshop meets every Thursday night."
+        }
+      ]
+    },
+    {
+      "logit": 4.896578788757324,
+      "answer": "Robotics teams have a maximum of five students.",
+      "sources": [
+        {
+          "page": 5,
+          "chunk_index": 4,
+          "text": "Robotics teams have a maximum of five students."
+        }
+      ]
+    },
+    {
+      "logit": 7.608554840087891,
+      "answer": "Robotics tool loans require a yellow badge.",
+      "sources": [
+        {
+          "page": 6,
+          "chunk_index": 5,
+          "text": "Robotics tool loans require a yellow badge."
+        }
+      ]
+    },
+    {
+      "logit": 3.640808582305908,
+      "answer": "The robotics tool cabinet is in Bay 17.",
+      "sources": [
+        {
+          "page": 6,
+          "chunk_index": 5,
+          "text": "The robotics tool cabinet is in Bay 17."
+        }
+      ]
+    },
+    {
+      "logit": 5.407260894775391,
+      "answer": "Robotics prototypes must weigh under six kilograms.",
+      "sources": [
+        {
+          "page": 7,
+          "chunk_index": 6,
+          "text": "Robotics prototypes must weigh under six kilograms."
+        }
+      ]
+    },
+    {
+      "logit": -0.05288706347346306,
+      "answer": "Robotics test runs use a rubber track.",
+      "sources": [
+        {
+          "page": 7,
+          "chunk_index": 6,
+          "text": "Robotics test runs use a rubber track."
+        }
+      ]
+    },
+    {
+      "logit": 5.982417583465576,
+      "answer": "Submit robotics competition entries by March 14.",
+      "sources": [
+        {
+          "page": 8,
+          "chunk_index": 7,
+          "text": "Submit robotics competition entries by March 14."
+        }
+      ]
+    },
+    {
+      "logit": 3.7336158752441406,
+      "answer": "The robotics tournament prize is a silver gear.",
+      "sources": [
+        {
+          "page": 8,
+          "chunk_index": 7,
+          "text": "The robotics tournament prize is a silver gear."
+        }
+      ]
+    },
+    {
+      "logit": -3.722869873046875,
+      "answer": "Robotics tool loans require a yellow badge.",
+      "sources": [
+        {
+          "page": 6,
+          "chunk_index": 5,
+          "text": "Robotics tool loans require a yellow badge."
+        }
+      ]
+    },
+    {
+      "logit": 2.4255599975585938,
+      "answer": "The robotics tournament prize is a silver gear.",
+      "sources": [
+        {
+          "page": 8,
+          "chunk_index": 7,
+          "text": "The robotics tournament prize is a silver gear."
+        }
+      ]
+    },
+    {
+      "logit": 2.2666139602661133,
+      "answer": "The campus shuttle begins service at dawn.",
+      "sources": [
+        {
+          "page": 9,
+          "chunk_index": 8,
+          "text": "The campus shuttle begins service at dawn."
+        }
+      ]
+    },
+    {
+      "logit": 6.764373779296875,
+      "answer": "The final shuttle departs at midnight.",
+      "sources": [
+        {
+          "page": 9,
+          "chunk_index": 8,
+          "text": "The final shuttle departs at midnight."
+        }
+      ]
+    },
+    {
+      "logit": 4.4959611892700195,
+      "answer": "The shuttle stops outside Elm House for commuters.",
+      "sources": [
+        {
+          "page": 10,
+          "chunk_index": 9,
+          "text": "The shuttle stops outside Elm House for commuters."
+        }
+      ]
+    },
+    {
+      "logit": 1.2841757535934448,
+      "answer": "A shuttle ride costs two tokens.",
+      "sources": [
+        {
+          "page": 10,
+          "chunk_index": 9,
+          "text": "A shuttle ride costs two tokens."
+        }
+      ]
+    },
+    {
+      "logit": 5.614383697509766,
+      "answer": "The shuttle accepts folding bikes only.",
+      "sources": [
+        {
+          "page": 11,
+          "chunk_index": 10,
+          "text": "The shuttle accepts folding bikes only."
+        }
+      ]
+    },
+    {
+      "logit": 1.5711681842803955,
+      "answer": "Shuttle luggage must fit under the seat.",
+      "sources": [
+        {
+          "page": 11,
+          "chunk_index": 10,
+          "text": "Shuttle luggage must fit under the seat."
+        }
+      ]
+    },
+    {
+      "logit": 3.3441734313964844,
+      "answer": "Shuttle lost property goes to Booth 12.",
+      "sources": [
+        {
+          "page": 12,
+          "chunk_index": 11,
+          "text": "Shuttle lost property goes to Booth 12."
+        }
+      ]
+    },
+    {
+      "logit": 3.656038761138916,
+      "answer": "Report shuttle delays through the Transit Line.",
+      "sources": [
+        {
+          "page": 12,
+          "chunk_index": 11,
+          "text": "Report shuttle delays through the Transit Line."
+        }
+      ]
+    },
+    {
+      "logit": -4.8442182540893555,
+      "answer": "The shuttle accepts folding bikes only.",
+      "sources": [
+        {
+          "page": 11,
+          "chunk_index": 10,
+          "text": "The shuttle accepts folding bikes only."
+        }
+      ]
+    },
+    {
+      "logit": -2.7558441162109375,
+      "answer": "Shuttle luggage must fit under the seat.",
+      "sources": [
+        {
+          "page": 11,
+          "chunk_index": 10,
+          "text": "Shuttle luggage must fit under the seat."
+        }
+      ]
+    },
+    {
+      "logit": 4.335315704345703,
+      "answer": "Garden volunteers sign up at the green kiosk.",
+      "sources": [
+        {
+          "page": 13,
+          "chunk_index": 12,
+          "text": "Garden volunteers sign up at the green kiosk."
+        }
+      ]
+    },
+    {
+      "logit": 4.608273506164551,
+      "answer": "Garden orientation starts in April.",
+      "sources": [
+        {
+          "page": 13,
+          "chunk_index": 12,
+          "text": "Garden orientation starts in April."
+        }
+      ]
+    },
+    {
+      "logit": 6.945952415466309,
+      "answer": "The garden grows purple carrots in winter.",
+      "sources": [
+        {
+          "page": 14,
+          "chunk_index": 13,
+          "text": "The garden grows purple carrots in winter."
+        }
+      ]
+    },
+    {
+      "logit": 9.867481231689453,
+      "answer": "The garden seed bank holds forty varieties.",
+      "sources": [
+        {
+          "page": 14,
+          "chunk_index": 13,
+          "text": "The garden seed bank holds forty varieties."
+        }
+      ]
+    },
+    {
+      "logit": 3.724966526031494,
+      "answer": "Garden irrigation uses collected rainwater.",
+      "sources": [
+        {
+          "page": 15,
+          "chunk_index": 14,
+          "text": "Garden irrigation uses collected rainwater."
+        }
+      ]
+    },
+    {
+      "logit": 5.54342794418335,
+      "answer": "Garden watering starts at sunset.",
+      "sources": [
+        {
+          "page": 15,
+          "chunk_index": 14,
+          "text": "Garden watering starts at sunset."
+        }
+      ]
+    },
+    {
+      "logit": 5.843547344207764,
+      "answer": "Bring canvas gloves to garden work parties.",
+      "sources": [
+        {
+          "page": 16,
+          "chunk_index": 15,
+          "text": "Bring canvas gloves to garden work parties."
+        }
+      ]
+    },
+    {
+      "logit": 6.610100269317627,
+      "answer": "Garden volunteers wash tools beside the red shed.",
+      "sources": [
+        {
+          "page": 16,
+          "chunk_index": 15,
+          "text": "Garden volunteers wash tools beside the red shed."
+        }
+      ]
+    },
+    {
+      "logit": -9.916704177856445,
+      "answer": "Garden irrigation uses collected rainwater.",
+      "sources": [
+        {
+          "page": 15,
+          "chunk_index": 14,
+          "text": "Garden irrigation uses collected rainwater."
+        }
+      ]
+    },
+    {
+      "logit": -8.649103164672852,
+      "answer": "The garden seed bank holds forty varieties.",
+      "sources": [
+        {
+          "page": 14,
+          "chunk_index": 13,
+          "text": "The garden seed bank holds forty varieties."
+        }
+      ]
+    },
+    {
+      "logit": 8.399471282958984,
+      "answer": "The theatre auditions take place in October.",
+      "sources": [
+        {
+          "page": 17,
+          "chunk_index": 16,
+          "text": "The theatre auditions take place in October."
+        }
+      ]
+    },
+    {
+      "logit": 0.42803895473480225,
+      "answer": "The theatre auditions take place in October.",
+      "sources": [
+        {
+          "page": 17,
+          "chunk_index": 16,
+          "text": "The theatre auditions take place in October."
+        }
+      ]
+    },
+    {
+      "logit": 8.595897674560547,
+      "answer": "Theatre rehearsals run for ninety minutes.",
+      "sources": [
+        {
+          "page": 18,
+          "chunk_index": 17,
+          "text": "Theatre rehearsals run for ninety minutes."
+        }
+      ]
+    },
+    {
+      "logit": -0.11251859366893768,
+      "answer": "Theatre rehearsals use Studio B.",
+      "sources": [
+        {
+          "page": 18,
+          "chunk_index": 17,
+          "text": "Theatre rehearsals use Studio B."
+        }
+      ]
+    },
+    {
+      "logit": 0.01893436536192894,
+      "answer": "Theatre tickets cost four tokens each.",
+      "sources": [
+        {
+          "page": 19,
+          "chunk_index": 18,
+          "text": "Theatre tickets cost four tokens each."
+        }
+      ]
+    },
+    {
+      "logit": 7.136239051818848,
+      "answer": "Theatre reservations close at noon.",
+      "sources": [
+        {
+          "page": 19,
+          "chunk_index": 18,
+          "text": "Theatre reservations close at noon."
+        }
+      ]
+    },
+    {
+      "logit": 3.162972927093506,
+      "answer": "The theatre stores costumes in a cedar chest.",
+      "sources": [
+        {
+          "page": 20,
+          "chunk_index": 19,
+          "text": "The theatre stores costumes in a cedar chest."
+        }
+      ]
+    },
+    {
+      "logit": 7.5315470695495605,
+      "answer": "Theatre lighting is managed by the stage captain.",
+      "sources": [
+        {
+          "page": 20,
+          "chunk_index": 19,
+          "text": "Theatre lighting is managed by the stage captain."
+        }
+      ]
+    },
+    {
+      "logit": -7.9096221923828125,
+      "answer": "Theatre lighting is managed by the stage captain.",
+      "sources": [
+        {
+          "page": 20,
+          "chunk_index": 19,
+          "text": "Theatre lighting is managed by the stage captain."
+        }
+      ]
+    },
+    {
+      "logit": -3.91839599609375,
+      "answer": "The theatre asks performers for a short monologue.",
+      "sources": [
+        {
+          "page": 17,
+          "chunk_index": 16,
+          "text": "The theatre asks performers for a short monologue."
+        }
+      ]
+    },
+    {
+      "logit": 1.1742278337478638,
+      "answer": "Clinic appointments open on Tuesday mornings.",
+      "sources": [
+        {
+          "page": 21,
+          "chunk_index": 20,
+          "text": "Clinic appointments open on Tuesday mornings."
+        }
+      ]
+    },
+    {
+      "logit": 1.6342748403549194,
+      "answer": "The clinic occupies the south wing.",
+      "sources": [
+        {
+          "page": 21,
+          "chunk_index": 20,
+          "text": "The clinic occupies the south wing."
+        }
+      ]
+    },
+    {
+      "logit": 0.746192455291748,
+      "answer": "Clinic check-in requires a student number.",
+      "sources": [
+        {
+          "page": 22,
+          "chunk_index": 21,
+          "text": "Clinic check-in requires a student number."
+        }
+      ]
+    },
+    {
+      "logit": -5.485235214233398,
+      "answer": "Clinic walk-ins receive orange tickets.",
+      "sources": [
+        {
+          "page": 22,
+          "chunk_index": 21,
+          "text": "Clinic walk-ins receive orange tickets."
+        }
+      ]
+    },
+    {
+      "logit": 7.219874858856201,
+      "answer": "The clinic lends crutches for ten days.",
+      "sources": [
+        {
+          "page": 23,
+          "chunk_index": 22,
+          "text": "The clinic lends crutches for ten days."
+        }
+      ]
+    },
+    {
+      "logit": 7.015048027038574,
+      "answer": "Clinic equipment returns go to counter four.",
+      "sources": [
+        {
+          "page": 23,
+          "chunk_index": 22,
+          "text": "Clinic equipment returns go to counter four."
+        }
+      ]
+    },
+    {
+      "logit": 4.920230865478516,
+      "answer": "Clinic feedback forms are available in Braille.",
+      "sources": [
+        {
+          "page": 24,
+          "chunk_index": 23,
+          "text": "Clinic feedback forms are available in Braille."
+        }
+      ]
+    },
+    {
+      "logit": 8.613384246826172,
+      "answer": "The clinic interpreters speak six languages.",
+      "sources": [
+        {
+          "page": 24,
+          "chunk_index": 23,
+          "text": "The clinic interpreters speak six languages."
+        }
+      ]
+    },
+    {
+      "logit": -5.192121505737305,
+      "answer": "The clinic occupies the south wing.",
+      "sources": [
+        {
+          "page": 21,
+          "chunk_index": 20,
+          "text": "The clinic occupies the south wing."
+        }
+      ]
+    },
+    {
+      "logit": -7.031838417053223,
+      "answer": "The clinic occupies the south wing.",
+      "sources": [
+        {
+          "page": 21,
+          "chunk_index": 20,
+          "text": "The clinic occupies the south wing."
+        }
+      ]
+    }
+  ]
+}

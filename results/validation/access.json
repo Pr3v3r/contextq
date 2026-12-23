@@ -1,0 +1,29 @@
+{
+  "date_utc": "2026-12-23",
+  "method": "Read-only audit notes. Public HTTP observations and authorized Vercel metadata only. No secret values, account identifiers or project environment exports.",
+  "render": {
+    "origin": "https://contextq.onrender.com",
+    "health": {"status": 200, "seconds": 31.050448, "body": {"status":"ok"}},
+    "ready": {"status": 404, "seconds": 0.583563},
+    "openapi_title": "ContextQ API",
+    "paths": ["/health", "/process-pdf", "/query", "/ask", "/ask-stream"],
+    "dashboard": "sign-in required",
+    "deployment_commit": null
+  },
+  "vercel": {
+    "production": "https://contextq-d957-one.vercel.app",
+    "state": "READY",
+    "branch": "main",
+    "commit": "30fcf2f0f88e44091402a72f31137db02df4b7f9",
+    "legacy_public_api_setting_present": true,
+    "new_server_api_setting_present": false,
+    "shared_service_token_setting_present": false,
+    "explicit_auth_origin_setting_present": false
+  },
+  "gemini": {
+    "ai_studio_rate_limits": "sign-in required",
+    "confirmed_project_tier": null,
+    "confirmed_free_allowance": null,
+    "generation_requests_in_audit": 0
+  }
+}

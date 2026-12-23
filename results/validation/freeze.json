@@ -1,0 +1,29 @@
+{
+  "method": "SHA256 Python 3.13 ast.dump(ast.parse(blob)) without source positions for Python, SHA256 raw bytes for text",
+  "files": {
+    "backend/models.py": {
+      "400dff5": "7b98a635578b3896d779bacc429997d9f2948e203a6d97f65cb6facd66cb0ba9",
+      "05a911b": "17d1fb36ae9133a8abb82c9c1de7810b58adc616c19b4028311c7fff7f913e73"
+    },
+    "backend/selection.py": {
+      "400dff5": "571c93fbea5891ecc4670b2325449615de3608b1f35ee79d30fe4054e3d638b7",
+      "05a911b": "571c93fbea5891ecc4670b2325449615de3608b1f35ee79d30fe4054e3d638b7"
+    },
+    "backend/retrieval.py": {
+      "400dff5": "b4ef3917e331a2f96b88e3664cdd071d2d05e12194088e7daa9aeede67965330",
+      "05a911b": "b4ef3917e331a2f96b88e3664cdd071d2d05e12194088e7daa9aeede67965330"
+    },
+    "evaluation/experiment.py": {
+      "400dff5": "89237bcf9016a7f2c21773d72dce9c96dcd2950a1f3566476a4c4d1c79c50b51",
+      "05a911b": "89237bcf9016a7f2c21773d72dce9c96dcd2950a1f3566476a4c4d1c79c50b51"
+    },
+    "evaluation/sentences.py": {
+      "400dff5": "567d1c4dbbb28071ee21a30c598fb4ac011f63293caba870d6bdf4e94e8b8c55",
+      "05a911b": "e8e388f526ba1fea1b36a53f0a46b8c2849aafaa9e6670e5453d172233923666"
+    },
+    "evaluation/campus.txt": {
+      "400dff5": "e07c232d7a8a6483cbdbe7509d21daf2aace45b2a50e1e89bc26672ff94bde29",
+      "05a911b": "e07c232d7a8a6483cbdbe7509d21daf2aace45b2a50e1e89bc26672ff94bde29"
+    }
+  }
+}

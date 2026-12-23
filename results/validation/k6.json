@@ -1,0 +1,111 @@
+{
+  "results": {
+    "runs": [
+      {
+        "file": "repeated-10",
+        "requests": 3224,
+        "rps": 536.3496231604803,
+        "p50_p95": [
+          16.432771,
+          28.741918749999996
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 156.62% 370.7MiB / 5.786GiB\ncontextq2-redis-1 2.34% 12.15MiB / 5.786GiB\ncontextq2-postgres-1 13.97% 42.14MiB / 5.786GiB"
+      },
+      {
+        "file": "repeated-100",
+        "requests": 3275,
+        "rps": 536.4255172736849,
+        "p50_p95": [
+          178.242375,
+          239.67232509999988
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 154.39% 371.2MiB / 5.786GiB\ncontextq2-redis-1 2.21% 12.15MiB / 5.786GiB\ncontextq2-postgres-1 17.37% 42.2MiB / 5.786GiB"
+      },
+      {
+        "file": "repeated-25",
+        "requests": 3357,
+        "rps": 557.2231781073876,
+        "p50_p95": [
+          43.143167,
+          61.2529918
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 158.28% 370.1MiB / 5.786GiB\ncontextq2-redis-1 2.23% 12.15MiB / 5.786GiB\ncontextq2-postgres-1 12.85% 41.88MiB / 5.786GiB"
+      },
+      {
+        "file": "repeated-50",
+        "requests": 3323,
+        "rps": 549.0208375606602,
+        "p50_p95": [
+          87.427584,
+          107.57309969999999
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 149.92% 370.5MiB / 5.786GiB\ncontextq2-redis-1 3.08% 12.14MiB / 5.786GiB\ncontextq2-postgres-1 14.30% 41.9MiB / 5.786GiB"
+      },
+      {
+        "file": "unique-10",
+        "requests": 993,
+        "rps": 164.3564544942548,
+        "p50_p95": [
+          58.514334,
+          81.9252834
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 590.90% 344.6MiB / 5.786GiB\ncontextq2-redis-1 5.01% 10.55MiB / 5.786GiB\ncontextq2-postgres-1 17.84% 42.55MiB / 5.786GiB"
+      },
+      {
+        "file": "unique-100",
+        "requests": 990,
+        "rps": 155.07833503501547,
+        "p50_p95": [
+          627.1610840000001,
+          807.2935147
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 609.72% 383.7MiB / 5.786GiB\ncontextq2-redis-1 3.59% 11.89MiB / 5.786GiB\ncontextq2-postgres-1 27.72% 42.24MiB / 5.786GiB"
+      },
+      {
+        "file": "unique-25",
+        "requests": 1011,
+        "rps": 166.38251437910398,
+        "p50_p95": [
+          144.681792,
+          236.2695835
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 574.36% 354.1MiB / 5.786GiB\ncontextq2-redis-1 3.46% 10.93MiB / 5.786GiB\ncontextq2-postgres-1 14.26% 41.37MiB / 5.786GiB"
+      },
+      {
+        "file": "unique-50",
+        "requests": 1042,
+        "rps": 164.43023328467703,
+        "p50_p95": [
+          288.49085449999995,
+          412.31804169999987
+        ],
+        "http_error_rate": 0.0,
+        "failed_checks": 0.0,
+        "sample": "contextq2-api-1 668.85% 368.4MiB / 5.786GiB\ncontextq2-redis-1 3.49% 11.37MiB / 5.786GiB\ncontextq2-postgres-1 12.55% 42.28MiB / 5.786GiB"
+      }
+    ],
+    "requests": 17215
+  },
+  "metadata": {
+    "commit": "05a911b596a069848cdc3a6a56ee01223884af3f",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 221921280,
+    "utc": "2026-12-23T06:44:17.893943+00:00"
+  }
+}

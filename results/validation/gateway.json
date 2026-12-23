@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "commit": "05a911b596a069848cdc3a6a56ee01223884af3f",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 141557760,
+    "utc": "2026-12-23T06:48:54.126156+00:00"
+  },
+  "provider": "extractive",
+  "jobs": [
+    {
+      "bytes": 13493,
+      "ack_ms": 17.851750017143786,
+      "completion_ms": 722.8226659935899,
+      "attempts": 1,
+      "state": "ready",
+      "chunks": 24
+    }
+  ],
+  "answers": [
+    {
+      "first_text_ms": 412.6302500371821,
+      "complete_ms": 413.51804201258346,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 255.27649995638058,
+      "complete_ms": 258.65249999333173,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 279.36904202215374,
+      "complete_ms": 280.5390839930624,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    },
+    {
+      "first_text_ms": 213.993749988731,
+      "complete_ms": 215.15804203227162,
+      "usage": {
+        "calls": 0,
+        "tokens": 0
+      },
+      "sources": 1
+    }
+  ],
+  "percentiles": {
+    "ack_ms": [
+      17.851750017143786,
+      17.851750017143786
+    ],
+    "completion_ms": [
+      722.8226659935899,
+      722.8226659935899
+    ],
+    "first_text_ms": [
+      267.32277098926716,
+      392.6410688349278
+    ],
+    "complete_ms": [
+      269.59579199319705,
+      393.57119830965524
+    ]
+  },
+  "serial_docs_s": 1.3834651942263085
+}

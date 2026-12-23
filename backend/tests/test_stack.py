@@ -3,6 +3,8 @@
 import os
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 
 import httpx
 import pytest
@@ -16,8 +18,8 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-@pytest.fixture
-def account():
+@contextmanager
+def client_for_test():
     assert os.environ["FASTAPI_URL"] == "http://127.0.0.1:58000"
     user = "test-" + uuid.uuid4().hex
     with jobs.pool().connection() as db:
@@ -35,6 +37,12 @@ def account():
     finally:
         with jobs.pool().connection() as db:
             db.execute('DELETE FROM "User" WHERE id=%s', (user,))
+
+
+@pytest.fixture
+def account():
+    with client_for_test() as client:
+        yield client
 
 
 def post(c, data):
@@ -95,6 +103,45 @@ def test_e2e(account):
             ).fetchone()["n"]
             == 4
         )
+
+
+def test_concurrent_uploads_and_cache_isolation(account):
+    data = pdf(["The north gate opens at sunrise."])
+    with client_for_test() as other:
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            keys = list(pool.map(lambda _: post(account, data), range(5)))
+        assert len(set(keys)) == 1
+        key = keys[0]
+        second = post(other, data)
+        assert second != key
+        for c, doc in [(account, key), (other, second)]:
+            job = wait(c, doc)
+            assert job["state"] == "ready" and job["attempts"] == 1
+        q = {"document_id": key, "question": "When does the north gate open?"}
+        for headers in ({"Authorization": "Bearer invalid"}, {"X-Owner": ""}):
+            assert account.post("/query", json=q, headers=headers).status_code == 401
+        for _ in range(2):
+            assert account.post("/query", json=q).status_code == 200
+        for path in ("/query", "/ask", "/ask-stream"):
+            assert other.post(path, json=q).status_code == 404
+        assert other.get("/jobs/" + key).status_code == 404
+        with jobs.pool().connection() as db:
+            owners = [c.headers["X-Owner"] for c in (account, other)]
+            rows = db.execute(
+                """SELECT id,"userId",vectors IS NOT NULL AS indexed FROM "Document"
+                   WHERE "userId" = ANY(%s)""",
+                (owners,),
+            ).fetchall()
+            assert len(rows) == 2
+            assert {(r["id"], r["userId"], r["indexed"]) for r in rows} == {
+                (key, owners[0], True),
+                (second, owners[1], True),
+            }
+            db.execute(
+                'DELETE FROM "Document" WHERE id=%s AND "userId"=%s', (key, owners[0])
+            )
+        assert account.post("/query", json=q).status_code == 404
+        assert other.post("/query", json=q | {"document_id": second}).status_code == 200
 
 
 def test_invalid(account):

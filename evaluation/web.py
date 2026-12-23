@@ -18,6 +18,11 @@ URL = "http://localhost:3000"
 
 def login(c):
     assert c.get("/api/documents").status_code == 401
+    probe = {"id": str(uuid.uuid4())}
+    assert (
+        c.get("/api/jobs", params=probe, headers={"X-Owner": "forged"}).status_code
+        == 401
+    )
     page = c.get("/login").text
     assert "Open local study space" in page
     action = re.search(r'name="(\$ACTION_ID_[^"]+)"', page)[1]
@@ -25,6 +30,12 @@ def login(c):
     assert r.status_code in [302, 303], r.status_code
     assert c.get("/dashboard").status_code == 200
     assert c.get("/api/documents").status_code == 200
+    assert (
+        c.get(
+            "/api/jobs", params=probe, headers={"Origin": "https://example.invalid"}
+        ).status_code
+        == 403
+    )
 
 
 def measure(count):
@@ -49,6 +60,14 @@ def measure(count):
                     break
                 time.sleep(0.1)
             elapsed = time.perf_counter() - start
+            if not jobs:
+                # The gateway must replace browser-supplied identity with the session owner.
+                assert (
+                    c.get(
+                        "/api/jobs", params={"id": key}, headers={"X-Owner": "forged"}
+                    ).status_code
+                    == 200
+                )
             jobs.append(
                 dict(
                     bytes=len(data),

@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "commit": "05a911b596a069848cdc3a6a56ee01223884af3f",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 137248768,
+    "utc": "2026-12-23T06:46:30.220944+00:00"
+  },
+  "sha256": "64cc49837114826193bec905dc6ae7be7f66097b97f65387c1445079a6c4893e",
+  "pages": 110,
+  "interrupted": "processing",
+  "worker_exit": -9,
+  "retry_seconds_to_ready": 182.17357345903292,
+  "attempts": 2,
+  "chunks": 110,
+  "same_id_on_resubmit": true,
+  "durable_rows": 1,
+  "fresh_page_110_after_restart": true
+}
