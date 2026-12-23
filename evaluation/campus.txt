@@ -1,0 +1,133 @@
+# Original fictional campus handbook v1. Each pair of statements shares a page.
+[dev|Library]
+The library opens its reading room at seven on weekdays.|seven|When does the reading room open on Monday?
+Library visitors must show a blue card at the desk.|blue card|Which credential must visitors present at the library?
+Library members can take home twelve books at once.|twelve|How many books may I borrow from the library?
+A library book loan lasts three weeks.|three weeks|When is my library book due?
+Library book renewals use the Cedar portal.|Cedar|Where do I renew my library loans?
+Return library books to the copper chute by the east steps.|copper chute|Where is the library book drop?
+A damaged library book costs nine credits to repair.|nine credits|How much does library book repair cost?
+Library quiet study tables are upstairs in Maple Hall.|Maple Hall|Where can I study quietly in the library?
+?Who designed the library building?
+?How much does a library photocopy cost?
+[dev|Robotics]
+The robotics workshop meets every Thursday night.|Thursday|Which night does the robotics club meet?
+Robotics teams have a maximum of five students.|five|How large can a robotics team be?
+Robotics tool loans require a yellow badge.|yellow badge|What badge lets me borrow robotics tools?
+The robotics tool cabinet is in Bay 17.|Bay 17|Where does the robotics club keep tools?
+Robotics prototypes must weigh under six kilograms.|six kilograms|What is the robot weight limit?
+Robotics test runs use a rubber track.|rubber track|What surface are robots tested on?
+Submit robotics competition entries by March 14.|March 14|When is the robotics entry deadline?
+The robotics tournament prize is a silver gear.|silver gear|What do the robotics winners receive?
+?What brand of motors is required for robotics?
+?Who sponsors the robotics tournament?
+[dev|Shuttle]
+The campus shuttle begins service at dawn.|dawn|When is the first campus shuttle?
+The final shuttle departs at midnight.|midnight|When does the last shuttle leave?
+The shuttle stops outside Elm House for commuters.|Elm House|Where can commuters board the shuttle?
+A shuttle ride costs two tokens.|two tokens|How much is the shuttle fare?
+The shuttle accepts folding bikes only.|folding bikes|Which bicycles may ride on the shuttle?
+Shuttle luggage must fit under the seat.|under the seat|Where do I put my bag on the shuttle?
+Shuttle lost property goes to Booth 12.|Booth 12|Where can I collect lost shuttle items?
+Report shuttle delays through the Transit Line.|Transit Line|How do I report a late shuttle?
+?What fuel powers the shuttle?
+?How many seats does the shuttle have?
+[dev|Garden]
+Garden volunteers sign up at the green kiosk.|green kiosk|Where do I register as a garden volunteer?
+Garden orientation starts in April.|April|Which month does garden induction start?
+The garden grows purple carrots in winter.|purple carrots|Which winter vegetables grow in the garden?
+The garden seed bank holds forty varieties.|forty|How many varieties are in the garden seed bank?
+Garden irrigation uses collected rainwater.|rainwater|What water source irrigates the garden?
+Garden watering starts at sunset.|sunset|When should we water the garden?
+Bring canvas gloves to garden work parties.|canvas gloves|What gloves should garden volunteers bring?
+Garden volunteers wash tools beside the red shed.|red shed|Where are garden tools washed?
+?What is the garden soil pH?
+?Who owns the land under the garden?
+[dev|Theatre]
+The theatre auditions take place in October.|October|Which month are theatre auditions?
+The theatre asks performers for a short monologue.|short monologue|What do actors prepare for theatre auditions?
+Theatre rehearsals run for ninety minutes.|ninety minutes|How long is theatre rehearsal?
+Theatre rehearsals use Studio B.|Studio B|Where does the theatre group rehearse?
+Theatre tickets cost four tokens each.|four tokens|How much is admission to the theatre?
+Theatre reservations close at noon.|noon|When do theatre bookings close?
+The theatre stores costumes in a cedar chest.|cedar chest|Where are theatre costumes kept?
+Theatre lighting is managed by the stage captain.|stage captain|Who controls the theatre lights?
+?How tall is the theatre ceiling?
+?Which play is the theatre staging next?
+[dev|Clinic]
+Clinic appointments open on Tuesday mornings.|Tuesday|When are new clinic appointments released?
+The clinic occupies the south wing.|south wing|Where is the campus clinic located?
+Clinic check-in requires a student number.|student number|What identifier is required at clinic reception?
+Clinic walk-ins receive orange tickets.|orange tickets|What do unscheduled clinic patients receive?
+The clinic lends crutches for ten days.|ten days|How long can I keep borrowed clinic crutches?
+Clinic equipment returns go to counter four.|counter four|Where do I return clinic equipment?
+Clinic feedback forms are available in Braille.|Braille|What accessible format exists for clinic feedback?
+The clinic interpreters speak six languages.|six languages|How many languages do clinic interpreters cover?
+?How many nurses work at the clinic?
+?When was the clinic founded?
+[test|Observatory]
+The observatory admits visitors on clear Fridays.|clear Fridays|On what days can visitors enter the observatory?
+Observatory groups are capped at eight guests.|eight guests|How many people can tour the observatory together?
+The observatory telescope has a bronze mount.|bronze mount|What supports the observatory telescope?
+The observatory stores lenses in a dry locker.|dry locker|Where do observatory lenses go after use?
+Observers enter the observatory via the spiral staircase.|spiral staircase|How do observers get into the observatory?
+The observatory requests red flashlights after dark.|red flashlights|What lights may I bring for night observations?
+The observatory publishes images in the Star Ledger.|Star Ledger|Where can I find published observatory photos?
+Observatory photographs are archived for five years.|five years|How long are observatory images kept?
+?What is the diameter of the observatory dome?
+?Which company made the observatory telescope?
+[test|Bakery]
+The bakery sells rye bread on Saturdays.|Saturdays|When can I buy rye at the bakery?
+The bakery makes thirty loaves per batch.|thirty|How many loaves come out of one bakery batch?
+Bakery preorders are collected at Window 6.|Window 6|Where do I pick up a bakery preorder?
+The bakery takes payment by campus card.|campus card|How can customers pay the bakery?
+The bakery packing team wears white aprons.|white aprons|What do bakery packers wear?
+Bakery trainees rotate stations every fortnight.|fortnight|How often do bakery trainees switch stations?
+Bakery surplus is donated to the night shelter.|night shelter|Who gets leftover bakery products?
+The bakery delivers to the west dormitory.|west dormitory|Which residence gets bakery deliveries?
+?Does the bakery sell gluten free cake?
+?What is the bakery manager called?
+[test|Climbing]
+The climbing wall opens after lunch.|after lunch|When can I start using the climbing wall?
+Climbing sessions last fifty minutes.|fifty minutes|How much time is booked per climbing session?
+Climbing shoe hire costs three credits.|three credits|What price do I pay for climbing shoes?
+Climbing helmets are stored on rack nine.|rack nine|Where can I get a climbing helmet?
+The climbing club trains in Falcon Gym.|Falcon Gym|What is the climbing club training venue?
+New climbing members attend a rope workshop.|rope workshop|What workshop is compulsory for climbing beginners?
+The climbing league uses a points ladder.|points ladder|How are climbing league standings calculated?
+The climbing finals occur in June.|June|Which month hosts the climbing finals?
+?How high is the climbing wall?
+?Who won the climbing league last year?
+[test|Print shop]
+The print shop starts accepting orders at eight.|eight|What time can I place the first print order?
+Print shop rush orders take two hours.|two hours|How quickly can the print shop handle an urgent order?
+The print shop accepts PDF files only.|PDF|Which file type does the print shop require?
+Print shop posters use matte paper.|matte paper|What paper finish do printed posters have?
+Print shop binding costs eleven credits.|eleven credits|How much will the print shop charge to bind a report?
+The print shop offers black spiral binding.|black spiral|What kind of binding does the print shop offer?
+Unclaimed print shop orders are shredded after a month.|a month|How long before unclaimed prints are destroyed?
+The print shop sends receipts by email.|email|How will I receive a printing receipt?
+?How many printers does the print shop own?
+?What is the maximum poster width at the print shop?
+[test|Orchestra]
+The orchestra practises on Sunday afternoons.|Sunday afternoons|When does the orchestra practise together?
+The orchestra tunes to a single oboe.|single oboe|Which instrument guides orchestra tuning?
+Orchestra scores are kept in the violet cupboard.|violet cupboard|Where can musicians find orchestra scores?
+The orchestra librarian distributes scores in September.|September|When does the orchestra librarian hand out music?
+The orchestra travels by train for concerts.|train|How does the orchestra travel to concerts?
+Orchestra travel claims need a signed receipt.|signed receipt|What paperwork is needed for orchestra travel claims?
+The orchestra encore lasts four minutes.|four minutes|How long is the orchestra encore?
+Orchestra recordings are available on vinyl.|vinyl|What format are orchestra recordings sold in?
+?Which composer wrote the orchestra encore?
+?How many violinists play in the orchestra?
+[test|Residences]
+Residence keys are issued at Pine Lodge.|Pine Lodge|Where should new residents collect keys?
+A replacement residence key costs fifteen credits.|fifteen credits|What is the fee for a lost residence key?
+Residence kitchens have induction cookers.|induction cookers|What cooking equipment is provided in residences?
+Shared residence kitchens close at ten.|ten|When do shared residence kitchens shut?
+Residence laundry machines take green tokens.|green tokens|How do residents pay for laundry?
+The residence laundry room is on floor three.|floor three|Which floor has the residence washing machines?
+Residence guests must leave before dusk.|before dusk|When must visitors leave the residences?
+Residence guest passes last one day.|one day|How long is a residence visitor pass valid?
+?Are pets allowed in the residences?
+?What is the monthly residence rent?
