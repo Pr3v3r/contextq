@@ -2,14 +2,16 @@
 
 ## Verified local path
 
-Docker Desktop with Compose v2, Python 3, a free localhost port 3000 and several GiB of disk are required. The tested Mac had 8 GiB RAM. First builds need package registries and Hugging Face. Use the repository root.
+Development is closed and public deployment is deferred indefinitely. The delivered single-command startup is `scripts/demo`, which builds if needed, creates `.local/stack.env` once and runs `scripts/stack up --build -d --wait`. Open [http://localhost:3000/login](http://localhost:3000/login) and choose **Open local study space**. Stop with `scripts/stack stop`; clear only shared demo data with `scripts/demo reset`.
+
+Docker Desktop with Compose v2, Python 3, a free localhost port 3000 and several GiB of disk are required. The tested Mac had 8 GiB RAM. First builds need package registries and Hugging Face. Use the repository root on branch `contextq-2`.
 
 ```sh
-scripts/stack build web api
-scripts/stack up -d --no-build --wait
+scripts/demo
 scripts/stack ps
 curl -fsS http://localhost:3000/api/ready
-scripts/stack exec -T postgres psql -v ON_ERROR_STOP=1 -U contextq < scripts/usage.sql
+scripts/stack exec -T postgres psql -v ON_ERROR_STOP=1 -U contextq -d contextq < scripts/usage-local.sql
+scripts/stack exec -T postgres psql -v ON_ERROR_STOP=1 -U contextq -d contextq < scripts/usage.sql
 ```
 
 The wrapper creates .local/stack.env once with unique random secrets and mode 0600. Keep this file across restarts. An existing database volume expects the same password. Never paste its contents into logs. The first run applies additive Prisma migrations in the migrate service. Redis and PostgreSQL have named volumes. Only the frontend binds the host, on 127.0.0.1. Stop with `scripts/stack stop`. The local demo identity is shared. Keep this setup off public networks.
@@ -73,7 +75,9 @@ The historical runs require the six original local files at repository root. Ver
 .venv/bin/python -m evaluation.manual > "$run/manual.json"
 ```
 
-## Public deployment decision
+## Public deployment decision (deferred)
+
+Public deployment is deferred indefinitely; no cloud account, paid resource, new OAuth callback or Gemini call was created for it. The notes below preserve the earlier assessment for reference only.
 
 The existing Vercel frontend reported Ready. The original Render health check took about 34 s. No production exception was established from the available Vercel error log query. [Render free web services](https://render.com/docs/free) can spin down after 15 idle minutes. Their ephemeral files cannot carry this index. [Vercel Functions](https://vercel.com/docs/functions/limitations) default to 4.5 MB request bodies, so the gateway limits files to 4 MiB. A worker, Redis and persistent database need separate planning.
 
@@ -94,8 +98,27 @@ The existing Vercel frontend reported Ready. The original Render health check to
 
 [Actions](../.github/workflows/verify.yml) verifies the repo on branch updates and PRs. A v-prefixed release tag after successful tests builds and pushes Linux images to GHCR under the commit SHA. Registry publication is separate from production deployment. No release tag or automatic production change was made.
 
-## Operations and first pilot
+## Operations
 
 Scrape internal /metrics with bearer authentication. Watch contextq_requests_total by route and code, contextq_duration_seconds by stage, cache hits, completed model calls and tokens. Indexing and answer counts come from [operator SQL](../scripts/usage.sql). Set OTEL_EXPORTER_OTLP_TRACES_ENDPOINT to a trusted OTLP HTTP traces endpoint to enable export. HTTP spans cover header preparation. Answer spans separately cover stream work. No collector was required for local operation.
 
-Invite a small opt-in group only after staging. Ask participants to use a non-sensitive course handout they may share, find a fact, inspect the source and rate helpfulness. Record aggregate results over a stated time window. The SQL counts distinct Google-linked accounts that indexed a document or received a reply, seven-day activity, use on multiple UTC dates, successful documents, supported replies, abstentions, votes and usage. Accounts are a proxy for people. Deletions reduce retained totals. Staff accounts need exclusion when reporting student outcomes. Suppress small cohorts and never publish document content. Time saved requires a paired manual lookup study with consent and comparable tasks. No such evidence exists yet.
+## Measuring an optional local pilot
+
+Genuine student adoption has **not** been measured. Any pilot is optional, local and consent-based; the host operator keeps physical control of the laptop and runs `scripts/demo` on `127.0.0.1` only.
+
+**Student instructions:** choose **Open local study space** at [localhost:3000/login](http://localhost:3000/login), upload a non-sensitive text PDF you are allowed to share (4 MiB, 120 pages max), ask a factual question, expand the cited page to check the evidence and rate **Helpful? Yes/No**. Sign out from the profile menu when done. Between participants the operator runs `scripts/demo reset`, which deletes only the shared `local-demo` documents and cascades their chat history. Stop the stack with `scripts/stack stop`.
+
+**Counting genuine participation:**
+
+- **Distinct students (recommended for counts):** add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from a *separate* Google OAuth test client (authorized redirect `http://localhost:3000/api/auth/callback/google`) to `.local/stack.env`, then restart with `scripts/demo`. Participants use **Continue with Google** and each gets a private workspace. No new code or hosted infrastructure is needed; `AUTH_URL` stays `http://localhost:3000`, so the shared local demo remains available for quick trials.
+- **Shared study space:** if you do not configure Google OAuth, every participant uses the single `local-demo` identity. You cannot count distinct students from the database in that mode — record consented session counts in an operator log and report document, answer and feedback totals only as *study-space activity*.
+
+Run the local-pilot SQL to separate student activity from demo activity:
+
+```sh
+scripts/stack exec -T postgres psql -v ON_ERROR_STOP=1 -U contextq -d contextq < scripts/usage-local.sql
+```
+
+The first result excludes `local-demo` and any non-Google account and reports **distinct_active_students** (distinct Google-linked accounts that indexed a document or received a reply), **active_7d**, **returning_students** (active on ≥2 UTC dates), **indexed_documents** (`state='ready'`), **answered_questions**, **abstentions**, **feedback_votes**, **positive_votes** and **provider_calls** (0 locally). The second result reports shared demo documents, answers and votes separately so they are never counted as adoption. [scripts/usage.sql](../scripts/usage.sql) gives the same Google-linked aggregate for any future hosted deployment.
+
+Accounts are a proxy for people; deletions lower retained totals; staff, developer, synthetic, automated, sample-guide and demo activity must be excluded from reported student outcomes. Record aggregate results over a stated time window, suppress small cohorts, and never publish document contents or participant identities. Time saved requires a paired manual lookup study with consent and comparable tasks; no such evidence exists.

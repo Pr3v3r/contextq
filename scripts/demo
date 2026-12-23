@@ -1,0 +1,24 @@
+#!/bin/sh
+# Single-command local startup and safe shared-demo workflow.
+#   scripts/demo          build (if needed), start and wait for the local stack
+#   scripts/demo reset    delete only local-demo documents and their chat history
+set -eu
+
+case "${1:-}" in
+  reset)
+    scripts/stack exec -T postgres psql -v ON_ERROR_STOP=1 -U contextq -d contextq \
+      -c "DELETE FROM \"Document\" WHERE \"userId\" = 'local-demo';"
+    echo "Shared demo documents and chat history cleared."
+    ;;
+  "")
+    scripts/stack up --build -d --wait
+    echo
+    echo "ContextQ local demo is ready at http://localhost:3000/login"
+    echo "Choose 'Open local study space'. Use non-sensitive text PDFs only."
+    echo "After testing, run 'scripts/demo reset' and 'scripts/stack stop'."
+    ;;
+  *)
+    echo "Usage: scripts/demo [reset]" >&2
+    exit 2
+    ;;
+esac

@@ -2,20 +2,39 @@
 
 Ask a question about a PDF, read a matching passage and check its page. ContextQ runs on a laptop with a local search model and a second model that selects evidence. The default setup needs no inference API key.
 
-**Verified locally** on an 8 GB Apple M1 with a production Next.js build, PostgreSQL, Redis and a Celery worker. Public backend cutover and student adoption remain open. [Verification workflow](https://github.com/Pr3v3r/contextq/actions/workflows/verify.yml) · [Engineering progress](docs/CONTEXTQ_2_PROGRESS.md)
+**Development closed; public deployment deferred indefinitely.** The project is handed over as a locally runnable 2.0 stack, verified on an 8 GB Apple M1 with a production Next.js build, PostgreSQL, Redis and a Celery worker. Local inference is enabled and no Gemini API key is required. Genuine student participation will only be measured through an optional local pilot — no hosted deployment or adoption has been claimed. [Verification workflow](https://github.com/Pr3v3r/contextq/actions/workflows/verify.yml) · [Engineering progress](docs/CONTEXTQ_2_PROGRESS.md)
 
-## Try it
+## Start locally (one command)
 
-With Docker Compose v2 and Python 3 available, run from the repository root on branch `contextq-2`.
+With Docker Compose v2 and Python 3 available, run from the repository root on branch `contextq-2`:
 
 ```sh
-scripts/stack build web api
-scripts/stack up -d --no-build --wait
+scripts/demo
 ```
 
-Open [localhost:3000/login](http://localhost:3000/login), choose **Open local study space**, then **Try the sample campus guide**. Ask “How many books may I borrow from the library?” Expand the page reference and mark whether the result helped. Sign out from the profile menu. Stop with `scripts/stack stop`.
+Open [http://localhost:3000/login](http://localhost:3000/login) and choose **Open local study space**. The application URL is **http://localhost:3000**.
 
-The first build downloads dependencies and two checksum-verified models. The local demo is a shared account on loopback. Use sample material only. Hosted deployments require separate Google OAuth configuration. Text PDFs up to 4 MiB and 120 pages are supported, subject to extraction limits. Scanned images require OCR elsewhere.
+For a quick first run: choose **Try the sample campus guide**, ask “How many books may I borrow from the library?”, expand the page reference and mark whether the result helped. Ask an unrelated question to see an abstention. Stop with `scripts/stack stop`.
+
+The first build downloads dependencies and two checksum-verified models. `scripts/demo` creates `.local/stack.env` once with unique random secrets (mode 0600) and starts the whole stack with `--wait`; it never reads the legacy `.env` files. The local demo is one shared account bound to `127.0.0.1` only. Use non-sensitive text PDFs only; scanned images require OCR elsewhere. Text PDFs up to 4 MiB and 120 pages are supported, subject to extraction limits.
+
+## Optional local student pilot
+
+`LOCAL_DEMO_SECRET` enables the **shared local study space** at `http://localhost:3000` only. To let friends try ContextQ with their own study materials:
+
+1. Run `scripts/demo` on your own laptop; only you operate the host.
+2. Tell participants to use non-sensitive course handouts they are allowed to share, check the cited page before relying on an answer, and rate **Helpful? Yes/No**.
+3. Between participants, run `scripts/demo reset` to delete **only** the shared `local-demo` documents and chat history (cascade-deletes their messages), then restart the browser session via the profile menu.
+4. When finished, run `scripts/stack stop`. Keep the stack off public networks and never expose port 3000 or `.local/stack.env`.
+
+**Measuring genuine participation:** the shared demo is excluded from all student totals. For distinct student accounts on localhost, add a separate Google OAuth test client's `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (with `http://localhost:3000/api/auth/callback/google` as an authorized redirect) to `.local/stack.env` and restart with `scripts/demo`. Each participant then signs in with **Continue with Google**, getting a private workspace and a real `provider='google'` account. See [measurement instructions](docs/DEPLOYMENT.md#measuring-an-optional-local-pilot) and [operator SQL](scripts/usage-local.sql):
+
+```sh
+scripts/stack exec -T postgres psql -v ON_ERROR_STOP=1 -U contextq -d contextq < scripts/usage-local.sql
+scripts/stack exec -T postgres psql -v ON_ERROR_STOP=1 -U contextq -d contextq < scripts/usage.sql
+```
+
+If you keep the shared demo instead, count consented sessions in an operator log and report DB document/answer/feedback totals as **study-space activity, not distinct students**. Do not count developer, synthetic, automated, sample-guide or demo activity as adoption.
 
 ## Results
 

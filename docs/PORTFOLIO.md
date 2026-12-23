@@ -19,7 +19,7 @@ The bigger gain came from choosing a sentence within those pages. On 48 answerab
 
 The API saves the upload and job state together. A worker embeds the text, commits its page index and discards the temporary file. When I stopped the worker and submitted the same sample twice, one job survived. It finished 4.87 seconds after worker startup began. Restarting the API left the index usable.
 
-In ten small local uploads the median acknowledgement was 10 ms. Searchability took 948 ms. Showing both numbers makes the waiting time visible. The next validation step is a consented pilot on real study materials, with account-level activity and optional helpfulness votes.
+In ten small local uploads the median acknowledgement was 10 ms. Searchability took 948 ms. Showing both numbers makes the waiting time visible. Public deployment is deferred; the optional next validation step is a consented local pilot on real study materials, with account-level activity and optional helpfulness votes.
 
 [Source](https://github.com/Pr3v3r/contextq/tree/contextq-2) · [Experiments](BENCHMARK_REPORT.md) · [Architecture](ARCHITECTURE_DECISIONS.md)
 

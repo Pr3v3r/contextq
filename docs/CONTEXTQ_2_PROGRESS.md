@@ -1,6 +1,6 @@
 # ContextQ 2.0 progress
 
-**2026-12-23 · Local deployment verified · Public launch pending**
+**2026-12-23 · Development closed · Local handover verified · Public deployment deferred indefinitely**
 
 The active branch is [contextq-2](https://github.com/Pr3v3r/contextq/tree/contextq-2). The original public main at 30fcf2f was left unchanged to avoid cutting over one tier alone. Six private inputs are preserved at the root and under .local/history with hashes in [history.json](../results/history.json). Do not stage those files. GitHub blocked the original private author email. The local contextq-2-local checkpoints were retained. [revisions.json](../results/revisions.json) maps their hashes to equivalent published trees using no-reply metadata.
 
@@ -16,7 +16,18 @@ The active branch is [contextq-2](https://github.com/Pr3v3r/contextq/tree/contex
 | 2802261 | Public revision map. [First hosted verification](https://github.com/Pr3v3r/contextq/actions/runs/51260758334) passed. |
 | f5f9924 | Guided demo, request budgets, readiness, pinned base images and evidence regression tests. [Hosted verification](https://github.com/Pr3v3r/contextq/actions/runs/51261924633) passed all 18 tests, including real service tests. Docker and browser verified the sample library answer on page 2. The final 10-upload run measured median 10.4 ms acceptance, 948 ms completion and 200 ms completed local answers over 30 streams. |
 
-The [report](BENCHMARK_REPORT.md), [architecture](ARCHITECTURE_DECISIONS.md), [API](API.md), [study guide](STUDY_GUIDE.md), [portfolio and demo](PORTFOLIO.md) and [six supported bullets](RESUME_EVIDENCE.md) are ready. The local stack is available at [localhost](http://localhost:3000/login) while Docker is running. The test demo account is excluded from usage aggregates.
+The [report](BENCHMARK_REPORT.md), [architecture](ARCHITECTURE_DECISIONS.md), [API](API.md), [study guide](STUDY_GUIDE.md), [portfolio and demo](PORTFOLIO.md) and [six supported bullets](RESUME_EVIDENCE.md) are ready. All benchmark evidence and historical artifacts are preserved unchanged.
+
+## Final handover · 23 December 2026
+
+Development is closed and no cloud infrastructure, paid plan or Gemini generation call was created. The local stack is the delivered artifact:
+
+- **Startup:** `scripts/demo` (single command; builds if needed, generates isolated `.local/stack.env` once, starts and waits).
+- **URL:** [http://localhost:3000](http://localhost:3000) / [http://localhost:3000/login](http://localhost:3000/login) → **Open local study space**.
+- **Inference:** local MiniLM + sentence reranker, deterministic extractive answers. `GEMINI_MODEL` and `GEMINI_API_KEY` are unset in the local stack by default.
+- **Local checks:** browser verified sample upload, cited answer on page 2, unsupported-question abstention, helpfulness vote, document and chat persistence across `api`/`worker`/`web` restarts, and document/history deletion. `/api/ready` returned `{"status":"ready"}`.
+- **Pilot workflow:** `scripts/demo reset` clears only the shared `local-demo` workspace between consented sessions; see [local pilot measurement](DEPLOYMENT.md#measuring-an-optional-local-pilot) and [scripts/usage-local.sql](../scripts/usage-local.sql). The shared demo is excluded from student totals.
+- **Evidence integrity:** six private inputs remain ignored with hashes in [history.json](../results/history.json); official Docker base images remain digest-pinned; the six [resume bullets](RESUME_EVIDENCE.md) are unchanged.
 
 ## Final evidence audit · 23 December 2026
 
@@ -32,9 +43,8 @@ Application revision 05a911b remained unchanged. [c92af71](https://github.com/Pr
 | Integration | [21/21 local tests](../results/validation/pytest-final.txt), including four live service tests. Extra Auth.js session exercise passed. Five concurrent duplicates collapsed to one ID. Two disposable tenants remained isolated. A killed worker recovered on attempt two after 182.17 s. A new page query passed after API and worker restart. The temporary stack was stopped and the local demo returned ready. |
 | Claims | Reviewed all six [resume bullets](RESUME_EVIDENCE.md) and removed causal overclaims. No application code or selected thresholds changed. |
 
-## Open milestones
+## Deferred milestones (no further work)
 
-1. **Production** remains unverified. [Authorized Vercel metadata and public probes](../results/validation/access.json) confirm the frontend still serves main at 30fcf2f. Render health returned 200 but readiness returned 404 and its schema lacks jobs. Access to the existing Render service dashboard or an approved existing host is needed. Check the build, revision, logs, worker, database, Redis and networking, then configure server-only FASTAPI_URL and matching SERVICE_TOKEN on Vercel and set the HTTPS AUTH_URL. Do not switch one tier independently.
-2. **Before cutover** follow [staging checks](DEPLOYMENT.md) including backups, credential and bucket review, two independent Google accounts, migration and rollback. Tag delivery and collector export are unverified. No paid resource was created.
-3. **Gemini** requires confirmation that the existing key's project is free tier and has remaining quota for a named generation model. [AI Studio limits](https://aistudio.google.com/rate-limit) required sign-in. No inference call was sent. Use one synthetic prompt only under confirmed free quota. Private manual replay is separate and requires permission.
-4. **Student adoption** requires a consented pilot on a verified deployment. Report only observed activity excluding demo accounts. No real users, testimonials, time saved or cost savings have been established. A future quality study needs fresh unseen documents and harder unsupported questions.
+1. **Production** is deferred indefinitely and remains unverified. [Authorized Vercel metadata and public probes](../results/validation/access.json) confirm the frontend still serves main at 30fcf2f. Render health returned 200 but readiness returned 404 and its schema lacks jobs. No dashboard or host authorization was obtained, no pricing was approved and no infrastructure was provisioned. The [cutover checklist](DEPLOYMENT.md#cutover-checklist) is retained only as a reference for any future decision.
+2. **Gemini** remains disabled. Free-tier project status and quota were unconfirmed ([AI Studio limits](https://aistudio.google.com/rate-limit) required sign-in), and no generation call was sent. Local inference is fully functional without a provider key.
+3. **Student adoption** has not been measured. No real users, testimonials, time saved or cost savings are claimed. Any future evidence must come from an optional consented local pilot on non-sensitive materials, counted with demo, developer and automated activity excluded; see [measuring an optional local pilot](DEPLOYMENT.md#measuring-an-optional-local-pilot). A future quality study needs fresh unseen documents and harder unsupported questions.
