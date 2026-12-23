@@ -49,6 +49,8 @@ filelock==4.7.0
     # via huggingface-hub
 flatbuffers==26.12.11
     # via onnxruntime
+fonttools==4.69.1
+    # via -r backend/requirements.in
 fsspec==2026.9.0
     # via huggingface-hub
 googleapis-common-protos==1.76.0
@@ -58,7 +60,7 @@ h11==0.16.0
     #   httpcore
     #   httpcore2
     #   uvicorn
-hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
     # via huggingface-hub
 httpcore==1.0.9
     # via httpx
@@ -67,14 +69,13 @@ httpcore2==2.18.1 ; sys_platform != 'emscripten'
 httpx==0.29.0
     # via
     #   -r backend/requirements.in
+    #   huggingface-hub
     #   langchain-core
 httpx2==2.18.1
-    # via
-    #   huggingface-hub
-    #   langsmith
+    # via langsmith
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
     # via httpx2
-huggingface-hub==2.8.0
+huggingface-hub==1.33.0
     # via tokenizers
 idna==3.22
     # via
@@ -189,7 +190,7 @@ starlette==1.11.2
     # via fastapi
 tenacity==9.2.1
     # via langchain-core
-tokenizers==1.0.0
+tokenizers==0.22.2
     # via -r backend/requirements.in
 tqdm==4.70.2
     # via huggingface-hub

@@ -5,7 +5,8 @@ langchain-text-splitters
 pypdf
 numpy
 onnxruntime
-tokenizers
+tokenizers==0.22.2
+fonttools
 celery[redis]
 psycopg[binary,pool]
 prometheus-client

@@ -82,6 +82,10 @@ flatbuffers==26.12.11
     # via
     #   -c backend/requirements.txt
     #   onnxruntime
+fonttools==4.69.1
+    # via
+    #   -c backend/requirements.txt
+    #   -r backend/requirements.in
 fsspec==2026.9.0
     # via
     #   -c backend/requirements.txt
@@ -96,7 +100,7 @@ h11==0.16.0
     #   httpcore
     #   httpcore2
     #   uvicorn
-hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
     # via
     #   -c backend/requirements.txt
     #   huggingface-hub
@@ -112,17 +116,17 @@ httpx==0.29.0
     # via
     #   -c backend/requirements.txt
     #   -r backend/requirements.in
+    #   huggingface-hub
     #   langchain-core
 httpx2==2.18.1
     # via
     #   -c backend/requirements.txt
-    #   huggingface-hub
     #   langsmith
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
     # via
     #   -c backend/requirements.txt
     #   httpx2
-huggingface-hub==2.8.0
+huggingface-hub==1.33.0
     # via
     #   -c backend/requirements.txt
     #   tokenizers
@@ -321,7 +325,7 @@ tenacity==9.2.1
     # via
     #   -c backend/requirements.txt
     #   langchain-core
-tokenizers==1.0.0
+tokenizers==0.22.2
     # via
     #   -c backend/requirements.txt
     #   -r backend/requirements.in
