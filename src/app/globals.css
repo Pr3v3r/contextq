@@ -8,7 +8,7 @@
   --surface-elevated: #E8DFD0;
   --primary: #6B4226;
   --primary-foreground: #FAF6EF;
-  --muted: #8A7D6E;
+  --muted: #736455;
   --border: #E0D5C3;
 }
 
@@ -19,7 +19,7 @@
   --surface-elevated: rgba(255, 255, 255, 0.08);
   --primary: #F2C2D6;
   --primary-foreground: #080B14;
-  --muted: #5A5F72;
+  --muted: #A3A9B8;
   --border: rgba(255, 255, 255, 0.08);
 }
 
@@ -32,7 +32,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-sans: var(--font-inter);
+  --font-sans: system-ui, sans-serif;
+  --color-muted-foreground: var(--muted);
 }
 
 body {

@@ -1,190 +1,92 @@
 "use client";
+import {useEffect,useRef,useState} from "react";
+import {showToast} from "./ToastContainer";
 
-import { useState, useRef, useEffect } from "react";
-import { showToast, dismissToast } from "@/components/ToastContainer";
-import ReactMarkdown from "react-markdown";
+type Source={page:number;chunk_index:number;text:string};
+type Message={id?:string;role:"assistant"|"user";content:string;sources?:Source[];helpful?:boolean|null};
 
-interface Message {
-  role: "user" | "assistant";
-  content: string;
-}
+export default function ChatInterface({documentId}:{documentId:string}){
+  const [messages,setMessages]=useState<Message[]>([]);
+  const [input,setInput]=useState("");
+  const [busy,setBusy]=useState(true);
+  const bottom=useRef<HTMLDivElement>(null);
+  const pending=useRef<AbortController|null>(null);
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch("/api/messages?documentId="+encodeURIComponent(documentId),{signal:controller.signal})
+      .then(async r=>{if(!r.ok)throw Error(); setMessages((await r.json()).messages)})
+      .catch(()=>{if(!controller.signal.aborted)showToast("History unavailable","error")})
+      .finally(()=>{if(!controller.signal.aborted)setBusy(false)});
+    return ()=>{controller.abort();pending.current?.abort()};
+  },[documentId]);
+  useEffect(()=>{bottom.current?.scrollIntoView({block:"end"})},[messages]);
 
-interface ChatInterfaceProps {
-  documentId: string;
-  documentName: string;
-}
-
-export default function ChatInterface({ documentId, documentName }: ChatInterfaceProps) {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState("");
-  const [isStreaming, setIsStreaming] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const bottomRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const loadHistory = async () => {
-      try {
-        const res = await fetch(`/api/messages?documentId=${documentId}`);
-        const data = await res.json();
-        if (data.messages) {
-          setMessages(data.messages.map((m: any) => ({
-            role: m.role,
-            content: m.content,
-          })));
-        }
-      } catch (err) {
-        showToast("Failed to load chat history", "error");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    loadHistory();
-  }, [documentId]);
-
-  const saveMessage = async (role: string, content: string) => {
-    try {
-      await fetch("/api/messages", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ documentId, role, content }),
-      });
-    } catch (err) {
-      console.error("Failed to save message", err);
-    }
+  const vote=async(id:string,helpful:boolean)=>{
+    const r=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,helpful})}).catch(()=>null);
+    if(!r?.ok)return showToast("Could not save feedback","error");
+    setMessages(prev=>prev.map(m=>m.id===id?{...m,helpful}:m));
   };
 
-  const sendMessage = async () => {
-    if (!input.trim() || isStreaming) return;
-
-    const userMessage: Message = { role: "user", content: input };
-    setMessages((prev) => [...prev, userMessage]);
-    await saveMessage("user", input);
-    setInput("");
-    setIsStreaming(true);
-
-    const toastId = showToast("Thinking...", "loading");
-
-    const assistantMessage: Message = { role: "assistant", content: "" };
-    setMessages((prev) => [...prev, assistantMessage]);
-
-    let fullAnswer = "";
-    let firstChunk = true;
-
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_FASTAPI_URL}/ask-stream`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: input, document_id: documentId }),
-      });
-
-      if (!res.ok) {
-        dismissToast(toastId);
-        showToast("Failed to get a response. Please try again.", "error");
-        setMessages((prev) => {
-          const updated = [...prev];
-          updated[updated.length - 1] = { role: "assistant", content: "Something went wrong. Please try again." };
-          return updated;
-        });
-        return;
-      }
-
-      const reader = res.body!.getReader();
-      const decoder = new TextDecoder();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const text = decoder.decode(value);
-        const lines = text.split("\n");
-
-        for (const line of lines) {
-          if (line.startsWith("data: ")) {
-            const data = line.slice(6);
-            if (data === "[DONE]") break;
-            try {
-              const parsed = JSON.parse(data);
-              if (firstChunk) {
-                dismissToast(toastId);
-                firstChunk = false;
-              }
-              fullAnswer += parsed.text;
-              setMessages((prev) => {
-                const updated = [...prev];
-                updated[updated.length - 1] = { role: "assistant", content: fullAnswer };
-                return updated;
-              });
-              bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-            } catch {}
-          }
+  const send=async()=>{
+    if(busy||!input.trim()||pending.current)return;
+    const question=input.trim();
+    setInput("");setBusy(true);
+    const controller=new AbortController();
+    pending.current=controller;
+    let reply:Message={role:"assistant",content:""};
+    setMessages(prev=>[...prev,{role:"user",content:question},reply]);
+    const render=(m:Message)=>setMessages(prev=>[...prev.slice(0,-1),m]);
+    try{
+      const r=await fetch("/api/ask-stream",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,document_id:documentId}),signal:controller.signal});
+      if(!r.ok||!r.body)throw Error();
+      const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer="",complete=false;
+      while(!complete){
+        const {done,value}=await reader.read();
+        if(done)break;
+        buffer+=value;
+        const frames=buffer.split(/\r?\n\r?\n/);
+        buffer=frames.pop()!;
+        for(const frame of frames){
+          if(!frame.startsWith("data: "))continue;
+          const data=frame.slice(6);
+          if(data==="[DONE]"){complete=true;break}
+          const event=JSON.parse(data);
+          if(event.error)throw Error();
+          reply=event.id?{...reply,id:event.id,sources:event.sources}:{...reply,content:reply.content+event.text};
+          render(reply);
         }
       }
-
-      await saveMessage("assistant", fullAnswer);
-    } catch (err) {
-      dismissToast(toastId);
-      showToast("Connection error. Is the backend running?", "error");
-      setMessages((prev) => {
-        const updated = [...prev];
-        updated[updated.length - 1] = { role: "assistant", content: "Something went wrong. Please try again." };
-        return updated;
-      });
-    } finally {
-      setIsStreaming(false);
-    }
+      if(!complete||!reply.id)throw Error();
+    }catch{
+      if(!controller.signal.aborted){
+        render({role:"assistant",content:"The answer was interrupted. Check history before retrying."});
+        setInput(question);
+      }
+    }finally{pending.current=null;setBusy(false)}
   };
 
-  return (
-    <div className="flex flex-col h-full overflow-hidden">
-      <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
-        {isLoading ? (
-          <div className="flex flex-col gap-3 mt-4">
-            {[1,2,3].map(i => (
-              <div key={i} className={`h-12 rounded-2xl bg-surface animate-pulse ${i % 2 === 0 ? "w-3/4" : "w-2/3 self-end"}`} />
-            ))}
-          </div>
-        ) : messages.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center gap-2 text-center mt-16">
-            <p className="text-2xl">💬</p>
-            <p className="text-foreground font-medium">Ask anything about this document</p>
-            <p className="text-muted text-sm">Your questions and answers will be saved automatically</p>
-          </div>
-        ) : (
-          messages.map((msg, i) => (
-            <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-  <div
-  className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
-    msg.role === "user"
-      ? "bg-primary text-primary-foreground rounded-tr-sm"
-      : "bg-surface-elevated border border-border text-foreground rounded-tl-sm"
-  }`}
->
-<ReactMarkdown>
-  {msg.content || (isStreaming ? "▊" : "")}
-</ReactMarkdown></div>
-            </div>
-          ))
-        )}
-        <div ref={bottomRef} />
-      </div>
-
-      <div className="p-4 border-t border-border flex gap-3">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-          placeholder="Ask a question..."
-          className="flex-1 bg-surface border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted focus:outline-none focus:border-primary transition-colors text-sm"
-        />
-        <button
-          onClick={sendMessage}
-          disabled={isStreaming || !input.trim()}
-          className="bg-primary text-primary-foreground px-5 py-3 rounded-xl font-medium hover:opacity-90 disabled:opacity-40 transition-all text-sm cursor-pointer"
-        >
-          {isStreaming ? "..." : "Send"}
-        </button>
-      </div>
+  return <div className="flex flex-col h-full">
+    <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5" aria-live="polite">
+      {!messages.length&&<div className="m-auto text-center max-w-md">
+        <h2 className="text-xl mb-2">{busy?"Loading…":"Find a passage in your PDF"}</h2>
+        <p className="text-muted text-sm">Ask about a specific fact. Open the page reference to check the evidence. Answers can miss details.</p>
+      </div>}
+      {messages.map((m,i)=><div key={i} className={m.role==="user"?"self-end bg-primary text-primary-foreground p-4 rounded-2xl max-w-[85%]":"bg-surface self-start p-4 rounded-2xl max-w-[95%]"}>
+        <p className="whitespace-pre-wrap break-words">{m.content||"Searching…"}</p>
+        {m.sources?.map(s=><details className="mt-3 text-sm" key={s.chunk_index}>
+          <summary className="text-primary cursor-pointer">Page {s.page} · Passage {s.chunk_index+1}</summary>
+          <blockquote className="border-l-2 pl-3 mt-2 whitespace-pre-wrap">{s.text}</blockquote>
+        </details>)}
+        {m.role==="assistant"&&m.id&&<div className="flex gap-3 text-xs mt-4 text-muted">Helpful?
+          {[true,false].map(v=><button key={String(v)} className="aria-pressed:underline cursor-pointer" aria-pressed={m.helpful===v} onClick={()=>vote(m.id!,v)}>{v?"Yes":"No"}</button>)}
+        </div>}
+      </div>)}
+      <div ref={bottom}/>
     </div>
-  );
+    <form className="flex gap-2 p-4 border-t border-border" onSubmit={e=>{e.preventDefault();send()}}>
+      <input aria-label="Question" placeholder="Ask a question…" maxLength={1500} value={input} onChange={e=>setInput(e.target.value)} className="flex-1 min-w-0 rounded-xl p-3 bg-surface border border-border"/>
+      <button className="bg-primary text-primary-foreground px-5 rounded-xl disabled:opacity-50" disabled={busy||!input.trim()}>Send</button>
+    </form>
+  </div>
 }

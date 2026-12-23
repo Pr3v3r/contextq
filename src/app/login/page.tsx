@@ -1,4 +1,4 @@
-import { signIn } from "@/auth";
+import { signIn, demo } from "@/auth";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -32,6 +32,7 @@ function GoogleIcon() {
   );
 }
 
+export const dynamic = "force-dynamic";
 export default function LoginPage() {
   return (
     <main className="flex min-h-screen bg-background font-sans relative overflow-hidden">
@@ -66,7 +67,14 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form
+          {demo && <form className="w-full mb-4" action={async()=>{
+            "use server";
+            if(demo)await signIn("credentials",{secret:process.env.LOCAL_DEMO_SECRET,redirectTo:"/dashboard"});
+          }}>
+            <button className="w-full p-3 rounded-xl bg-primary text-primary-foreground cursor-pointer">Open local study space</button>
+            <p className="text-xs text-center mt-2">Shared local demo · use sample documents only</p>
+          </form>}
+          {process.env.GOOGLE_CLIENT_ID && <form
             className="w-full mb-8"
             action={async () => {
               "use server";
@@ -80,7 +88,7 @@ export default function LoginPage() {
               <GoogleIcon />
               Continue with Google
             </button>
-          </form>
+          </form>}
 
           {/* Reassurance Feature List */}
           <div className="w-full space-y-3 mb-8">

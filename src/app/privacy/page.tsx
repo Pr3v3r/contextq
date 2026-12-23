@@ -86,7 +86,7 @@ export default function PrivacyPage() {
             </h2>
             <p className="text-foreground font-medium mb-2">We do not use your documents to train global AI models.</p>
             <p className="text-sm">
-              Your uploaded PDFs and chat histories are processed solely to provide answers to your specific queries in real-time. Neither ContextQ nor our LLM providers use your private data to train, fine-tune, or improve foundational AI models.
+              Local search runs on the host. If the host enables Gemini, its service terms apply to submitted questions and passages. Do not upload sensitive documents.
             </p>
           </section>
 
@@ -95,22 +95,22 @@ export default function PrivacyPage() {
             <p>To provide our service, we rely on trusted third-party infrastructure:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong className="text-foreground">Google (Auth):</strong> We use Google strictly for secure account authentication. We do not have access to your Google password.</li>
-              <li><strong className="text-foreground">LLM Providers:</strong> We use external API providers to generate answers based on the text extracted from your PDFs. Data sent to these APIs is not retained for model training.</li>
-              <li><strong className="text-foreground">Hosting & Database:</strong> Your data and vector embeddings are securely stored using modern cloud infrastructure providers.</li>
+              <li>Optional Gemini generation sends the question and up to five passages to Google.</li>
+              <li>The host stores extracted text, vectors, chat history and optional feedback. Aggregate activity counts help evaluate usage.</li>
             </ul>
           </section>
 
           <section className="space-y-4 p-8 bg-surface/40 border border-border/50 rounded-3xl shadow-sm">
             <h2 className="text-xl font-semibold text-foreground mb-2">5. Data Retention & Deletion</h2>
             <p>
-              Your documents and chat histories remain in your account until you decide to delete them. When you delete a document from your vault, the PDF file, its vector embeddings, and the associated chat history are permanently removed from our active databases.
+              The host discards the uploaded PDF after processing. Delete a document from the sidebar to remove its index and history from the active database. Backups and older external uploads may remain.
             </p>
           </section>
 
           <section className="space-y-4 p-8 bg-surface/40 border border-border/50 rounded-3xl shadow-sm">
             <h2 className="text-xl font-semibold text-foreground mb-2">6. Security</h2>
             <p>
-              Security is built into our architecture. All communication between your browser and our servers is encrypted via HTTPS. Document access is strictly tied to your authenticated Google account—users can only access documents they have explicitly uploaded.
+              Access follows the signed-in account. Local demo sessions share one workspace. Use HTTPS for hosted deployments.
             </p>
           </section>
 

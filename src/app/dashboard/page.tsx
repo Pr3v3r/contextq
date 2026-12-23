@@ -7,7 +7,7 @@ export default async function DashboardPage() {
   const session = await auth();
   
   // 2. If they aren't logged in, redirect them before rendering anything
-  if (!session) {
+  if (!session?.user?.id) {
     redirect("/login");
   }
 

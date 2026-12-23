@@ -1,33 +1,74 @@
+name: contextq2
+x-python: &python
+  image: contextq2-python:local
+  build: ./backend
+  environment: &runtime
+    DATABASE_URL: postgresql://contextq:${POSTGRES_PASSWORD:?run scripts/configure.py}@postgres/contextq
+    REDIS_URL: redis://redis:6379/0
+    SERVICE_TOKEN: ${SERVICE_TOKEN:?}
+    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    migrate: {condition: service_completed_successfully}
 services:
-  fastapi:
-    build: ./backend
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/app
-    env_file:
-      - ./backend/.env
-    depends_on:
-      - chromadb
-
-  chromadb:
-    image: chromadb/chroma:latest
-    ports:
-      - "8001:8000"
-    volumes:
-      - chroma_data:/chroma/chroma
-
   postgres:
     image: postgres:15
-    ports:
-      - "5432:5432"
     environment:
       POSTGRES_USER: contextq
-      POSTGRES_PASSWORD: contextq
       POSTGRES_DB: contextq
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "contextq"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes
+    volumes: [broker:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+  migrate:
+    image: contextq2-web:local
+    build: .
+    environment:
+      DATABASE_URL: postgresql://contextq:${POSTGRES_PASSWORD:?}@postgres/contextq
+    command: ["node_modules/.bin/prisma","migrate","deploy"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  worker:
+    <<: *python
+    mem_limit: 1400m
+    command: ["celery","-A","backend.jobs:queue","worker","--concurrency=1","--loglevel=WARNING","--without-gossip","--without-mingle"]
+  api:
+    <<: *python
+    environment:
+      <<: *runtime
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      retries: 12
+  web:
+    image: contextq2-web:local
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://contextq:${POSTGRES_PASSWORD:?}@postgres/contextq
+      FASTAPI_URL: http://api:8000
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?}
+      AUTH_SECRET: ${AUTH_SECRET:?}
+      AUTH_URL: ${AUTH_URL:?}
+      AUTH_TRUST_HOST: "true"
+      LOCAL_DEMO_SECRET: ${LOCAL_DEMO_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    depends_on:
+      api: {condition: service_healthy}
 volumes:
-  chroma_data:
-  postgres_data:
+  db:
+  broker:

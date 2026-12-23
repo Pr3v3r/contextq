@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import UploadSection from "@/components/UploadSection";
 import ChatInterface from "@/components/ChatInterface";
@@ -23,15 +23,10 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
   // Extract first name for a friendlier greeting
   const firstName = session?.user?.name?.split(" ")[0] || "there";
 
-  useEffect(() => {
-    const saved = localStorage.getItem("selectedDoc");
-    if (saved) setSelectedDoc(JSON.parse(saved));
-  }, []);
-
   const selectDoc = (documentId: string, filename: string) => {
     const doc = { documentId, filename };
     setSelectedDoc(doc);
-    localStorage.setItem("selectedDoc", JSON.stringify(doc));
+
   };
 
   const clearDoc = () => {
@@ -54,12 +49,13 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
   return (
     <div className="flex min-h-screen bg-background font-sans">
       <Sidebar
+        onDelete={(id)=>{if(id===selectedDoc?.documentId)clearDoc()}}
         onSelectDocument={selectDoc}
         selectedDocumentId={selectedDoc?.documentId ?? null}
         onUploadClick={handleUploadClick}
       />
       
-      <main className="flex-1 flex flex-col min-h-screen h-screen overflow-hidden relative">
+      <main className="min-w-0 flex-1 flex flex-col min-h-screen h-screen overflow-hidden relative">
         
         {/* Global Top Navigation for User Profile */}
         <div className="absolute top-4 right-6 z-50">
@@ -111,7 +107,7 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
             <div className="flex-1 overflow-hidden">
               <ChatInterface
                 documentId={selectedDoc.documentId}
-                documentName={selectedDoc.filename}
+                key={selectedDoc.documentId}
               />
             </div>
           </div>
@@ -124,7 +120,7 @@ export default function ClientDashboard({ session }: ClientDashboardProps) {
                   Welcome back, {firstName}
                 </h1>
                 <p className="text-muted text-sm md:text-base">
-                  What are we studying today? Upload a new document or select an existing one.
+                  Choose a text PDF (4 MiB, 120 pages max). Ask a factual question and check the cited page. Avoid sensitive files.
                 </p>
               </div>
 

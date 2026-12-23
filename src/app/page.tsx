@@ -165,7 +165,7 @@ export default function Home() {
             Your documents<br/>can finally talk back.
           </h1>
           <p className="text-muted-foreground text-lg md:text-xl max-w-md mb-10 leading-relaxed">
-            Chat with any PDF. Get cited answers instantly without manually searching through hundreds of pages.
+            Ask a question about a text PDF and check the answer against the cited page.
           </p>
           <div className="flex items-center gap-6">
             <Link
@@ -287,11 +287,11 @@ export default function Home() {
                   </li>
                   <li className="flex items-start gap-4">
                     <svg className="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m9 12 2 2 4-4"/></svg>
-                    Get an instant, accurate answer
+                    Read the best matching passage
                   </li>
                   <li className="flex items-start gap-4">
                     <svg className="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m9 12 2 2 4-4"/></svg>
-                    AI provides clickable citations to prove it
+                    Expand citations and check the source
                   </li>
                 </ul>
               </div>
@@ -358,7 +358,7 @@ export default function Home() {
             </div>
 
             <div className="bg-primary/5 border border-primary/10 rounded-lg rounded-tl-none p-2 text-xs text-foreground">
-              It generates most of the cell's ATP...
+              It generates most of the cell’s ATP...
             </div>
           </div>
 
@@ -413,7 +413,7 @@ export default function Home() {
         </h3>
 
         <p className="text-muted-foreground text-sm">
-          Answers appear instantly as they're generated. Zero waiting time.
+          Review a cited passage or stream an answer when Gemini is enabled.
         </p>
       </Reveal>
 
@@ -428,10 +428,10 @@ export default function Home() {
             <h2 style={{ fontFamily: "'Instrument Serif', serif" }} className="text-4xl md:text-5xl font-normal text-center mb-16">Frequently Asked</h2>
           </Reveal>
           <div className="space-y-4">
-            <Reveal delay={100}><Accordion q="Is my PDF private?" a="Yes. Your documents are stored securely and isolated in their own vaults. They are never used to train global AI models." /></Reveal>
-            <Reveal delay={150}><Accordion q="Does it hallucinate?" a="ContextQ is strictly constrained to the text within your uploaded document. If the answer isn't in the PDF, the AI is instructed to tell you it doesn't know." /></Reveal>
-            <Reveal delay={200}><Accordion q="Is there a free plan?" a="Yes. The free plan allows you to upload and query a limited number of standard-sized PDFs every month. You don't need a credit card to start." /></Reveal>
-            <Reveal delay={250}><Accordion q="What is the file size limit?" a="Currently, free users can upload PDFs up to 20MB or 120 pages. Premium users have significantly higher limits designed for massive textbooks and research collections." /></Reveal>
+            <Reveal delay={100}><Accordion q="Is my PDF private?" a="Search is scoped to your account. Optional Gemini generation sends questions and excerpts to Google. Avoid sensitive files." /></Reveal>
+            <Reveal delay={150}><Accordion q="Does it hallucinate?" a="Search can select the wrong passage and generated answers can be inaccurate. Check each citation." /></Reveal>
+            <Reveal delay={200}><Accordion q="Can I use it locally?" a="Yes. The local version uses downloaded models and requires no paid API key." /></Reveal>
+            <Reveal delay={250}><Accordion q="What is the file size limit?" a="Use a text PDF up to 4 MiB and 120 pages. Very dense documents may exceed the text limit." /></Reveal>
           </div>
         </div>
       </section>
@@ -473,7 +473,7 @@ export default function Home() {
                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
                </span>
-               <Link href="/status" className="text-xs text-muted-foreground font-medium hover:text-foreground transition-colors">All systems operational</Link>
+               <Link href="/api/ready" className="text-xs text-muted-foreground font-medium hover:text-foreground transition-colors">Check service readiness</Link>
             </div>
           </div>
           

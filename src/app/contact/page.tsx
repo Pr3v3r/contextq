@@ -46,7 +46,7 @@ export default function ContactPage() {
             Contact Us
           </h1>
           <p className="text-muted-foreground text-xl max-w-xl leading-relaxed">
-            Have questions, found an issue, or want to request a feature? We'd love to hear from you.
+            Have questions, found an issue, or want to request a feature? We’d love to hear from you.
           </p>
         </header>
 

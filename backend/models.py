@@ -1,8 +1,11 @@
 """Pinned model downloads are explicit. Inference never needs the network."""
 
+import hashlib
+import os
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
-import os, hashlib, urllib.request
+
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer

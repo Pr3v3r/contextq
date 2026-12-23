@@ -7,16 +7,16 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
+  id            String     @id @default(cuid())
   name          String?
-  email         String?   @unique
+  email         String?    @unique
   emailVerified DateTime?
   image         String?
   accounts      Account[]
   sessions      Session[]
   documents     Document[]
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
 }
 
 model Account {
@@ -55,7 +55,20 @@ model Document {
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   messages    Message[]
 
+  digest     String?
+  state      String    @default("legacy")
+  attempts   Int       @default(0)
+  deadline   DateTime? @db.Timestamptz(6)
+  error      String?
+  payload    Bytes?
+  chunks     Json?
+  vectors    Bytes?
+  version    String?
+  finishedAt DateTime? @db.Timestamptz(6)
+
+  @@unique([userId, digest])
   @@unique([userId, documentId])
+  @@index([state, deadline])
 }
 
 model Message {
@@ -64,6 +77,12 @@ model Message {
   userId     String
   role       String
   content    String
+  sources    Json?
+  helpful    Boolean?
+  answered   Boolean?
+  usage      Json?
   createdAt  DateTime @default(now())
   document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, createdAt])
 }

@@ -25,7 +25,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="font-semibold text-foreground mb-3">3. Your documents</h2>
-            <p className="text-muted">You retain ownership of all documents you upload. ContextQ processes your documents solely to provide the service. We do not share your documents with third parties. Documents are stored securely and associated with your account.</p>
+            <p className="text-muted">You retain ownership of all documents you upload. ContextQ processes your documents solely to provide the service. The host stores indexed text and account history. With optional generation enabled, questions and excerpts go to Gemini.</p>
           </section>
 
           <section>

@@ -1,0 +1,766 @@
+{
+  "metadata": {
+    "commit": "c069111b7bcb0294251acedb730a4f916f9df8b6",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "cpu": "arm64",
+    "peak_rss": 264306688,
+    "utc": "2026-12-23T05:43:46.227063+00:00"
+  },
+  "split": "test",
+  "grid": {
+    "-2.0": {
+      "hit": {
+        "1": 0.9166666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "recall": {
+        "1": 0.9166666666666666,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "mrr": 0.9583333333333334,
+      "ndcg5": 0.9692441461309548,
+      "correct": 0.9375,
+      "citation_precision": 0.8653846153846154,
+      "verbatim_support": 1.0,
+      "abstention": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 6,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6
+      }
+    }
+  },
+  "ms": [
+    132.21470901044086,
+    31.555334047880024,
+    27.2680830094032,
+    30.65145801519975,
+    29.85879103653133,
+    31.433624972123653,
+    30.3353329654783,
+    29.220332973636687,
+    31.380166998133063,
+    28.794166981242597,
+    33.05149998050183,
+    35.620707960333675,
+    35.89820797787979,
+    30.883916013408452,
+    28.820250008720905,
+    32.52254199469462,
+    30.299250036478043,
+    28.412916988600045,
+    33.934749953914434,
+    29.479958990123123,
+    30.81033402122557,
+    30.938958982005715,
+    30.765625007916242,
+    29.07370898174122,
+    29.06841697404161,
+    30.097666021902114,
+    27.7585830190219,
+    28.164250019472092,
+    27.68845797982067,
+    28.50962500087917,
+    36.7590410169214,
+    37.83250000560656,
+    34.95204099453986,
+    33.290999999735504,
+    39.841540972702205,
+    36.72441700473428,
+    36.157541966531426,
+    33.221625024452806,
+    34.99387501506135,
+    37.6874590292573,
+    31.162875005975366,
+    28.28249998856336,
+    29.037708009127527,
+    31.65079199243337,
+    30.04400001373142,
+    32.51470800023526,
+    28.660500014666468,
+    30.09283303981647,
+    28.916583978570998,
+    31.270000035874546,
+    29.131999996025115,
+    34.17679195990786,
+    30.734916974324733,
+    30.277124955318868,
+    29.858709021937102,
+    30.45733302133158,
+    28.617499978281558,
+    31.63058398058638,
+    29.23954196739942,
+    29.385750007349998
+  ],
+  "percentiles": [
+    30.693187494762242,
+    37.69471107807476
+  ],
+  "predictions": [
+    {
+      "logit": 7.786782264709473,
+      "answer": "The observatory admits visitors on clear Fridays.",
+      "sources": [
+        {
+          "page": 1,
+          "chunk_index": 0,
+          "text": "The observatory admits visitors on clear Fridays."
+        }
+      ]
+    },
+    {
+      "logit": 2.662135601043701,
+      "answer": "Observatory groups are capped at eight guests.",
+      "sources": [
+        {
+          "page": 1,
+          "chunk_index": 0,
+          "text": "Observatory groups are capped at eight guests."
+        }
+      ]
+    },
+    {
+      "logit": 2.813943386077881,
+      "answer": "The observatory telescope has a bronze mount.",
+      "sources": [
+        {
+          "page": 2,
+          "chunk_index": 1,
+          "text": "The observatory telescope has a bronze mount."
+        }
+      ]
+    },
+    {
+      "logit": 2.5855112075805664,
+      "answer": "The observatory stores lenses in a dry locker.",
+      "sources": [
+        {
+          "page": 2,
+          "chunk_index": 1,
+          "text": "The observatory stores lenses in a dry locker."
+        }
+      ]
+    },
+    {
+      "logit": 7.938038349151611,
+      "answer": "Observers enter the observatory via the spiral staircase.",
+      "sources": [
+        {
+          "page": 3,
+          "chunk_index": 2,
+          "text": "Observers enter the observatory via the spiral staircase."
+        }
+      ]
+    },
+    {
+      "logit": -2.7420437335968018,
+      "answer": "The observatory requests red flashlights after dark.",
+      "sources": [
+        {
+          "page": 3,
+          "chunk_index": 2,
+          "text": "The observatory requests red flashlights after dark."
+        }
+      ]
+    },
+    {
+      "logit": 2.2661361694335938,
+      "answer": "The observatory publishes images in the Star Ledger.",
+      "sources": [
+        {
+          "page": 4,
+          "chunk_index": 3,
+          "text": "The observatory publishes images in the Star Ledger."
+        }
+      ]
+    },
+    {
+      "logit": 8.439148902893066,
+      "answer": "Observatory photographs are archived for five years.",
+      "sources": [
+        {
+          "page": 4,
+          "chunk_index": 3,
+          "text": "Observatory photographs are archived for five years."
+        }
+      ]
+    },
+    {
+      "logit": -4.278497219085693,
+      "answer": "The observatory telescope has a bronze mount.",
+      "sources": [
+        {
+          "page": 2,
+          "chunk_index": 1,
+          "text": "The observatory telescope has a bronze mount."
+        }
+      ]
+    },
+    {
+      "logit": 0.1918201446533203,
+      "answer": "The observatory telescope has a bronze mount.",
+      "sources": [
+        {
+          "page": 2,
+          "chunk_index": 1,
+          "text": "The observatory telescope has a bronze mount."
+        }
+      ]
+    },
+    {
+      "logit": 6.178308486938477,
+      "answer": "The bakery sells rye bread on Saturdays.",
+      "sources": [
+        {
+          "page": 5,
+          "chunk_index": 4,
+          "text": "The bakery sells rye bread on Saturdays."
+        }
+      ]
+    },
+    {
+      "logit": 8.1468505859375,
+      "answer": "The bakery makes thirty loaves per batch.",
+      "sources": [
+        {
+          "page": 5,
+          "chunk_index": 4,
+          "text": "The bakery makes thirty loaves per batch."
+        }
+      ]
+    },
+    {
+      "logit": 7.114837169647217,
+      "answer": "Bakery preorders are collected at Window 6.",
+      "sources": [
+        {
+          "page": 6,
+          "chunk_index": 5,
+          "text": "Bakery preorders are collected at Window 6."
+        }
+      ]
+    },
+    {
+      "logit": 2.9458532333374023,
+      "answer": "The bakery takes payment by campus card.",
+      "sources": [
+        {
+          "page": 6,
+          "chunk_index": 5,
+          "text": "The bakery takes payment by campus card."
+        }
+      ]
+    },
+    {
+      "logit": 6.1250457763671875,
+      "answer": "The bakery packing team wears white aprons.",
+      "sources": [
+        {
+          "page": 7,
+          "chunk_index": 6,
+          "text": "The bakery packing team wears white aprons."
+        }
+      ]
+    },
+    {
+      "logit": 8.880349159240723,
+      "answer": "Bakery trainees rotate stations every fortnight.",
+      "sources": [
+        {
+          "page": 7,
+          "chunk_index": 6,
+          "text": "Bakery trainees rotate stations every fortnight."
+        }
+      ]
+    },
+    {
+      "logit": -4.067500114440918,
+      "answer": "Bakery surplus is donated to the night shelter.",
+      "sources": [
+        {
+          "page": 8,
+          "chunk_index": 7,
+          "text": "Bakery surplus is donated to the night shelter."
+        }
+      ]
+    },
+    {
+      "logit": 4.353260517120361,
+      "answer": "The bakery delivers to the west dormitory.",
+      "sources": [
+        {
+          "page": 8,
+          "chunk_index": 7,
+          "text": "The bakery delivers to the west dormitory."
+        }
+      ]
+    },
+    {
+      "logit": -4.922244548797607,
+      "answer": "The bakery sells rye bread on Saturdays.",
+      "sources": [
+        {
+          "page": 5,
+          "chunk_index": 4,
+          "text": "The bakery sells rye bread on Saturdays."
+        }
+      ]
+    },
+    {
+      "logit": -3.840484619140625,
+      "answer": "The bakery takes payment by campus card.",
+      "sources": [
+        {
+          "page": 6,
+          "chunk_index": 5,
+          "text": "The bakery takes payment by campus card."
+        }
+      ]
+    },
+    {
+      "logit": 2.3451919555664062,
+      "answer": "The climbing wall opens after lunch.",
+      "sources": [
+        {
+          "page": 9,
+          "chunk_index": 8,
+          "text": "The climbing wall opens after lunch."
+        }
+      ]
+    },
+    {
+      "logit": 5.971993446350098,
+      "answer": "Climbing sessions last fifty minutes.",
+      "sources": [
+        {
+          "page": 9,
+          "chunk_index": 8,
+          "text": "Climbing sessions last fifty minutes."
+        }
+      ]
+    },
+    {
+      "logit": 4.0891876220703125,
+      "answer": "Climbing shoe hire costs three credits.",
+      "sources": [
+        {
+          "page": 10,
+          "chunk_index": 9,
+          "text": "Climbing shoe hire costs three credits."
+        }
+      ]
+    },
+    {
+      "logit": 2.370048761367798,
+      "answer": "Climbing helmets are stored on rack nine.",
+      "sources": [
+        {
+          "page": 10,
+          "chunk_index": 9,
+          "text": "Climbing helmets are stored on rack nine."
+        }
+      ]
+    },
+    {
+      "logit": 4.834357261657715,
+      "answer": "The climbing club trains in Falcon Gym.",
+      "sources": [
+        {
+          "page": 11,
+          "chunk_index": 10,
+          "text": "The climbing club trains in Falcon Gym."
+        }
+      ]
+    },
+    {
+      "logit": 4.311897277832031,
+      "answer": "New climbing members attend a rope workshop.",
+      "sources": [
+        {
+          "page": 11,
+          "chunk_index": 10,
+          "text": "New climbing members attend a rope workshop."
+        }
+      ]
+    },
+    {
+      "logit": 1.091771125793457,
+      "answer": "The climbing league uses a points ladder.",
+      "sources": [
+        {
+          "page": 12,
+          "chunk_index": 11,
+          "text": "The climbing league uses a points ladder."
+        }
+      ]
+    },
+    {
+      "logit": 8.481704711914062,
+      "answer": "The climbing finals occur in June.",
+      "sources": [
+        {
+          "page": 12,
+          "chunk_index": 11,
+          "text": "The climbing finals occur in June."
+        }
+      ]
+    },
+    {
+      "logit": -1.4347405433654785,
+      "answer": "The climbing wall opens after lunch.",
+      "sources": [
+        {
+          "page": 9,
+          "chunk_index": 8,
+          "text": "The climbing wall opens after lunch."
+        }
+      ]
+    },
+    {
+      "logit": -1.791256308555603,
+      "answer": "The climbing league uses a points ladder.",
+      "sources": [
+        {
+          "page": 12,
+          "chunk_index": 11,
+          "text": "The climbing league uses a points ladder."
+        }
+      ]
+    },
+    {
+      "logit": 0.6127157807350159,
+      "answer": "Print shop rush orders take two hours.",
+      "sources": [
+        {
+          "page": 13,
+          "chunk_index": 12,
+          "text": "Print shop rush orders take two hours."
+        }
+      ]
+    },
+    {
+      "logit": 4.388662815093994,
+      "answer": "Print shop rush orders take two hours.",
+      "sources": [
+        {
+          "page": 13,
+          "chunk_index": 12,
+          "text": "Print shop rush orders take two hours."
+        }
+      ]
+    },
+    {
+      "logit": 6.817848205566406,
+      "answer": "The print shop accepts PDF files only.",
+      "sources": [
+        {
+          "page": 14,
+          "chunk_index": 13,
+          "text": "The print shop accepts PDF files only."
+        }
+      ]
+    },
+    {
+      "logit": 5.938889503479004,
+      "answer": "Print shop posters use matte paper.",
+      "sources": [
+        {
+          "page": 14,
+          "chunk_index": 13,
+          "text": "Print shop posters use matte paper."
+        }
+      ]
+    },
+    {
+      "logit": 5.221879482269287,
+      "answer": "Print shop binding costs eleven credits.",
+      "sources": [
+        {
+          "page": 15,
+          "chunk_index": 14,
+          "text": "Print shop binding costs eleven credits."
+        }
+      ]
+    },
+    {
+      "logit": 8.788890838623047,
+      "answer": "The print shop offers black spiral binding.",
+      "sources": [
+        {
+          "page": 15,
+          "chunk_index": 14,
+          "text": "The print shop offers black spiral binding."
+        }
+      ]
+    },
+    {
+      "logit": 4.624788761138916,
+      "answer": "Unclaimed print shop orders are shredded after a month.",
+      "sources": [
+        {
+          "page": 16,
+          "chunk_index": 15,
+          "text": "Unclaimed print shop orders are shredded after a month."
+        }
+      ]
+    },
+    {
+      "logit": 2.8407528400421143,
+      "answer": "The print shop sends receipts by email.",
+      "sources": [
+        {
+          "page": 16,
+          "chunk_index": 15,
+          "text": "The print shop sends receipts by email."
+        }
+      ]
+    },
+    {
+      "logit": 1.7400003671646118,
+      "answer": "The print shop starts accepting orders at eight.",
+      "sources": [
+        {
+          "page": 13,
+          "chunk_index": 12,
+          "text": "The print shop starts accepting orders at eight."
+        }
+      ]
+    },
+    {
+      "logit": -1.6059285402297974,
+      "answer": "Print shop posters use matte paper.",
+      "sources": [
+        {
+          "page": 14,
+          "chunk_index": 13,
+          "text": "Print shop posters use matte paper."
+        }
+      ]
+    },
+    {
+      "logit": 6.470114707946777,
+      "answer": "The orchestra practises on Sunday afternoons.",
+      "sources": [
+        {
+          "page": 17,
+          "chunk_index": 16,
+          "text": "The orchestra practises on Sunday afternoons."
+        }
+      ]
+    },
+    {
+      "logit": 0.8537824749946594,
+      "answer": "The orchestra tunes to a single oboe.",
+      "sources": [
+        {
+          "page": 17,
+          "chunk_index": 16,
+          "text": "The orchestra tunes to a single oboe."
+        }
+      ]
+    },
+    {
+      "logit": 5.877549171447754,
+      "answer": "Orchestra scores are kept in the violet cupboard.",
+      "sources": [
+        {
+          "page": 18,
+          "chunk_index": 17,
+          "text": "Orchestra scores are kept in the violet cupboard."
+        }
+      ]
+    },
+    {
+      "logit": 6.080913543701172,
+      "answer": "The orchestra librarian distributes scores in September.",
+      "sources": [
+        {
+          "page": 18,
+          "chunk_index": 17,
+          "text": "The orchestra librarian distributes scores in September."
+        }
+      ]
+    },
+    {
+      "logit": 7.916813850402832,
+      "answer": "The orchestra travels by train for concerts.",
+      "sources": [
+        {
+          "page": 19,
+          "chunk_index": 18,
+          "text": "The orchestra travels by train for concerts."
+        }
+      ]
+    },
+    {
+      "logit": 6.900544166564941,
+      "answer": "Orchestra travel claims need a signed receipt.",
+      "sources": [
+        {
+          "page": 19,
+          "chunk_index": 18,
+          "text": "Orchestra travel claims need a signed receipt."
+        }
+      ]
+    },
+    {
+      "logit": 9.488056182861328,
+      "answer": "The orchestra encore lasts four minutes.",
+      "sources": [
+        {
+          "page": 20,
+          "chunk_index": 19,
+          "text": "The orchestra encore lasts four minutes."
+        }
+      ]
+    },
+    {
+      "logit": 5.019384860992432,
+      "answer": "Orchestra recordings are available on vinyl.",
+      "sources": [
+        {
+          "page": 20,
+          "chunk_index": 19,
+          "text": "Orchestra recordings are available on vinyl."
+        }
+      ]
+    },
+    {
+      "logit": 0.48930370807647705,
+      "answer": "The orchestra encore lasts four minutes.",
+      "sources": [
+        {
+          "page": 20,
+          "chunk_index": 19,
+          "text": "The orchestra encore lasts four minutes."
+        }
+      ]
+    },
+    {
+      "logit": -3.257730007171631,
+      "answer": "The orchestra tunes to a single oboe.",
+      "sources": [
+        {
+          "page": 17,
+          "chunk_index": 16,
+          "text": "The orchestra tunes to a single oboe."
+        }
+      ]
+    },
+    {
+      "logit": 0.39384832978248596,
+      "answer": "Residence keys are issued at Pine Lodge.",
+      "sources": [
+        {
+          "page": 21,
+          "chunk_index": 20,
+          "text": "Residence keys are issued at Pine Lodge."
+        }
+      ]
+    },
+    {
+      "logit": 2.674654483795166,
+      "answer": "A replacement residence key costs fifteen credits.",
+      "sources": [
+        {
+          "page": 21,
+          "chunk_index": 20,
+          "text": "A replacement residence key costs fifteen credits."
+        }
+      ]
+    },
+    {
+      "logit": 4.9359917640686035,
+      "answer": "Residence kitchens have induction cookers.",
+      "sources": [
+        {
+          "page": 22,
+          "chunk_index": 21,
+          "text": "Residence kitchens have induction cookers."
+        }
+      ]
+    },
+    {
+      "logit": 5.580387115478516,
+      "answer": "Shared residence kitchens close at ten.",
+      "sources": [
+        {
+          "page": 22,
+          "chunk_index": 21,
+          "text": "Shared residence kitchens close at ten."
+        }
+      ]
+    },
+    {
+      "logit": -1.668708086013794,
+      "answer": "Residence laundry machines take green tokens.",
+      "sources": [
+        {
+          "page": 23,
+          "chunk_index": 22,
+          "text": "Residence laundry machines take green tokens."
+        }
+      ]
+    },
+    {
+      "logit": 7.349102973937988,
+      "answer": "The residence laundry room is on floor three.",
+      "sources": [
+        {
+          "page": 23,
+          "chunk_index": 22,
+          "text": "The residence laundry room is on floor three."
+        }
+      ]
+    },
+    {
+      "logit": 7.45169734954834,
+      "answer": "Residence guests must leave before dusk.",
+      "sources": [
+        {
+          "page": 24,
+          "chunk_index": 23,
+          "text": "Residence guests must leave before dusk."
+        }
+      ]
+    },
+    {
+      "logit": 5.074761390686035,
+      "answer": "Residence guest passes last one day.",
+      "sources": [
+        {
+          "page": 24,
+          "chunk_index": 23,
+          "text": "Residence guest passes last one day."
+        }
+      ]
+    },
+    {
+      "logit": -6.8109130859375,
+      "answer": "Residence guests must leave before dusk.",
+      "sources": [
+        {
+          "page": 24,
+          "chunk_index": 23,
+          "text": "Residence guests must leave before dusk."
+        }
+      ]
+    },
+    {
+      "logit": -9.335010528564453,
+      "answer": "Residence guest passes last one day.",
+      "sources": [
+        {
+          "page": 24,
+          "chunk_index": 23,
+          "text": "Residence guest passes last one day."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Local processes pointed only at the isolated development stack.
+set -eu
+set -a
+. .local/stack.env
+DATABASE_URL="postgresql://contextq:$POSTGRES_PASSWORD@127.0.0.1:55432/contextq"
+REDIS_URL=redis://127.0.0.1:56379/0
+FASTAPI_URL=http://127.0.0.1:58000
+NEXTAUTH_URL="$AUTH_URL"
+AUTH_TRUST_HOST=true
+NEXT_TELEMETRY_DISABLED=1
+TOKENIZERS_PARALLELISM=false
+PATH="$PWD/.venv/bin:$PWD/node_modules/.bin:$PATH"
+set +a
+exec "$@"

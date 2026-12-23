@@ -1,6 +1,6 @@
 "use client";
 
-import { propagateServerField } from "next/dist/server/lib/router-utils/setup-dev-bundler";
+
 import { useState, useRef } from "react";
 import { showToast, dismissToast } from "@/components/ToastContainer";
 
@@ -21,6 +21,8 @@ export default function FileUpload({ onUploadComplete }: FileUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = async (file: File) => {
+    if(isUploading)return;
+    if(file.size>4194304)return showToast("Choose a PDF under 4 MiB","error");
     if (file.type !== "application/pdf") {
       showToast("Only PDF files are allowed", "error");
       return;
@@ -39,14 +41,25 @@ export default function FileUpload({ onUploadComplete }: FileUploadProps) {
         body: formData,
       });
   
-      const data = await res.json();
+      let data = await res.json();
   
       if (!res.ok) {
         dismissToast(toastId);
-        showToast(data.error || "Upload failed", "error");
+        showToast(data.error || data.detail || "Upload failed", "error");
         return;
       }
   
+      window.dispatchEvent(new Event("documents-changed"));
+      for(let i=0;i<240 && !["ready","failed"].includes(data.state);i++){
+        await new Promise(resolve=>setTimeout(resolve,1000));
+        const status=await fetch("/api/jobs?id="+encodeURIComponent(data.document_id));
+        if(!status.ok)throw Error();
+        data=await status.json();
+      }
+      if(data.state!=="ready"){
+        setError(data.state==="failed"?"Indexing failed. Check that the PDF has selectable text and meets the limits. Remove the failed upload before retrying.":"Still indexing. Check the sidebar for progress.");
+        return;
+      }
       dismissToast(toastId);
       showToast(`✓ ${file.name} processed — ${data.total_chunks} chunks ready`, "success");
       onUploadComplete({
@@ -54,10 +67,13 @@ export default function FileUpload({ onUploadComplete }: FileUploadProps) {
         document_id: data.document_id,
         total_chunks: data.total_chunks,
       });
-    } catch (err) {
+    } catch {
       dismissToast(toastId);
       showToast("Upload failed. Check your connection.", "error");
     } finally {
+      dismissToast(toastId);
+      window.dispatchEvent(new Event("documents-changed"));
+      if(inputRef.current)inputRef.current.value="";
       setIsUploading(false);
     }
   };
@@ -80,7 +96,7 @@ export default function FileUpload({ onUploadComplete }: FileUploadProps) {
 
   return (
 <div
-  id="upload-zone"
+  role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")inputRef.current?.click()}}
   onDrop={handleDrop}
   onDragOver={handleDragOver}
   onDragLeave={handleDragLeave}

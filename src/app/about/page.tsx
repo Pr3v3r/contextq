@@ -68,14 +68,14 @@ export default function AboutPage() {
               This project was born out of sheer frustration. Between lengthy lecture slides, dense research papers, and technical documentation, the traditional method of reading endless scrolling and hoping <code>Ctrl+F</code> finds the exact right keyword felt archaic.
             </p>
             <p>
-              We needed a way to ask a document a question in plain English and get an instant, cited answer. We couldn't find a tool that was fast, private, and easy to use, so we built it ourselves.
+              We needed a way to ask a document a question in plain English and get an instant, cited answer. We couldn’t find a tool that was fast, private, and easy to use, so we built it ourselves.
             </p>
           </section>
 
           <section className="space-y-4 p-8 bg-surface/40 border border-border/50 rounded-3xl shadow-sm">
             <h2 className="text-xl font-semibold text-foreground mb-2">The Tech</h2>
             <p>
-              ContextQ uses Retrieval Augmented Generation (RAG). When you upload a document, we break it down into mathematical vectors. When you ask a question, we semantically match your query to the most relevant sections of your PDF, and then use a large language model to synthesize an accurate, cited answer.
+              ContextQ combines semantic search and keyword matching. A second model scores possible passages and returns a quote with its page number. A host may also enable Gemini to write a response using the retrieved evidence.
             </p>
           </section>
 

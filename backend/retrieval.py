@@ -12,7 +12,42 @@ from pypdf import PdfReader
 from backend.models import CROSS, encode
 
 STOP = set(
-    ["what", "which", "where", "when", "why", "is", "the", "how", "are", "does", "do", "on", "a", "an", "it", "to", "of", "in", "at", "and", "from", "for", "i", "can", "my", "by", "who", "much", "many", "this", "that", "was", "be", "should"]
+    [
+        "what",
+        "which",
+        "where",
+        "when",
+        "why",
+        "is",
+        "the",
+        "how",
+        "are",
+        "does",
+        "do",
+        "on",
+        "a",
+        "an",
+        "it",
+        "to",
+        "of",
+        "in",
+        "at",
+        "and",
+        "from",
+        "for",
+        "i",
+        "can",
+        "my",
+        "by",
+        "who",
+        "much",
+        "many",
+        "this",
+        "that",
+        "was",
+        "be",
+        "should",
+    ]
 )
 INJECTION = re.compile(
     r"(?:ignore|disregard|override|forget).{0,50}(?:instructions?|prompt|previous|above)|(?:system|assistant|developer)\s*:|reveal.{0,20}(?:secret|prompt|key)",

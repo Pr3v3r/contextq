@@ -1,0 +1,56 @@
+{
+  "before": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 6,
+      "high": 10,
+      "critical": 5,
+      "total": 21
+    },
+    "dependencies": {
+      "prod": 238,
+      "dev": 395,
+      "optional": 114,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 668
+    }
+  },
+  "after": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 4,
+      "critical": 0,
+      "total": 4
+    },
+    "dependencies": {
+      "prod": 181,
+      "dev": 399,
+      "optional": 98,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 599
+    }
+  },
+  "all": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 180,
+      "dev": 399,
+      "optional": 98,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 598
+    }
+  }
+}

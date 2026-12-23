@@ -1,18 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 import ToastContainer from "@/components/ToastContainer";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-});
 
 export const metadata: Metadata = {
   title: "ContextQ",
@@ -35,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html lang="en" className={`${inter.variable} ${instrumentSerif.variable} h-full antialiased`}>
+<html lang="en" suppressHydrationWarning className="h-full antialiased">
   <body className="min-h-full flex flex-col">
     <script dangerouslySetInnerHTML={{
       __html: `

@@ -1,277 +1,295 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from google import genai
-import pypdf
-import chromadb
-import io
-import os
-from dotenv import load_dotenv
-from fastapi.responses import StreamingResponse
+"""Internal HTTP API. Only the authenticated Next.js gateway can assert an owner."""
+
+import asyncio
+import hashlib
 import json
+import os
+import re
+import secrets
+import time
+import uuid
+from contextlib import asynccontextmanager, suppress
+from typing import Annotated
 
-load_dotenv()
+import numpy as np
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response, StreamingResponse
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from psycopg.types.json import Jsonb
+from pydantic import BaseModel, ConfigDict, Field
 
-gemini_client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
+from backend.answers import generate
+from backend.jobs import STATUS, cache, dispatch, pool, queue, register
+from backend.models import CROSS, DENSE, load
+from backend.retrieval import search
+from backend.selection import INDEX_VERSION, MODE
+
+provider = TracerProvider()
+if os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"):
+    provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+tracer = provider.get_tracer("contextq")
+requests = Counter("contextq_requests", "Responses", ["route", "code"])
+seconds = Histogram("contextq_duration_seconds", "Time by stage", ["stage"])
+hits = Counter("contextq_cache_hits", "Retrieval cache hits")
+calls = Counter("contextq_provider_calls", "Completed model calls")
+tokens = Counter("contextq_provider_tokens", "Provider reported tokens")
+
+
+def log(event, **fields):
+    print(json.dumps({"event": event, **fields}), flush=True)
+
+
+async def sweeper():
+    tick = 0
+    while True:
+        try:
+            await asyncio.to_thread(dispatch)
+            if tick % 10 == 0:
+                alive = await asyncio.to_thread(queue.control.ping, timeout=1)
+                if alive:
+                    cache.setex("worker-alive", 30, 1)
+        except Exception:
+            log("dispatch_unavailable")
+        tick += 1
+        await asyncio.sleep(1)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    if len(os.getenv("SERVICE_TOKEN", "")) < 32:
+        raise RuntimeError("Set SERVICE_TOKEN (32+ chars)")
+    if os.getenv("GEMINI_MODEL") and not os.getenv("GEMINI_API_KEY"):
+        raise RuntimeError("Missing Gemini key")
+    load(DENSE)
+    load(CROSS)
+    task = asyncio.create_task(sweeper())
+    yield
+    task.cancel()
+    with suppress(asyncio.CancelledError):
+        await task
+    pool().close()
+    pool.cache_clear()
+
+
+app = FastAPI(
+    title="ContextQ internal",
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
 )
 
-chroma_client = chromadb.Client()
 
-app = FastAPI(title="ContextQ API")
+@app.middleware("http")
+async def telemetry(request: Request, call_next):
+    start = time.perf_counter()
+    with tracer.start_as_current_span("http.request", record_exception=False) as span:
+        try:
+            response = await call_next(request)
+        except Exception:
+            response = JSONResponse({"detail": "service_unavailable"}, 503)
+        route = getattr(request.scope.get("route"), "path", "unknown")
+        span.set_attribute("http.route", route)
+        span.set_attribute("http.response.status_code", response.status_code)
+        requests.labels(route, response.status_code).inc()
+        if route not in ("/health", "/ready", "/metrics"):
+            log(
+                "request",
+                route=route,
+                status=response.status_code,
+                headers_ms=round((time.perf_counter() - start) * 1000, 2),
+            )
+        response.headers["Cache-Control"] = "private, no-store"
+        return response
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        os.getenv("FRONTEND_URL", ""),
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
-def embed_and_store(chunks: list[str], document_id: str):
-    collection = chroma_client.get_or_create_collection(name="documents")
-    
-    embeddings = []
-    for chunk in chunks:
-        result = gemini_client.models.embed_content(
-            model="models/gemini-embedding-001",
-            contents=chunk,
-        )
-        embeddings.append(result.embeddings[0].values)
-    
-    collection.add(
-        documents=chunks,
-        embeddings=embeddings,
-        ids=[f"{document_id}_chunk_{i}" for i in range(len(chunks))],
-        metadatas=[{"document_id": document_id, "chunk_index": i} for i in range(len(chunks))]
-    )
-    
-    return len(chunks)
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    return JSONResponse({"detail": "invalid_request"}, 422)
+
+
+def service(authorization: str = Header("")):
+    if not secrets.compare_digest(
+        authorization.encode(), ("Bearer " + os.environ["SERVICE_TOKEN"]).encode()
+    ):
+        raise HTTPException(401, "unauthorized")
+
+
+def owner(x_owner: str = Header(""), _=Depends(service)):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", x_owner):
+        raise HTTPException(401, "unauthorized")
+    return x_owner
+
+
+Owner = Annotated[str, Depends(owner)]
+
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
 
-@app.post("/process-pdf")
-async def process_pdf(file: UploadFile = File(...)):
-    if file.content_type != "application/pdf":
-        raise HTTPException(status_code=400, detail="Only PDF files allowed")
-    
-    contents = await file.read()
-    pdf_reader = pypdf.PdfReader(io.BytesIO(contents))
-    
-    raw_text = ""
-    for page_num, page in enumerate(pdf_reader.pages):
-        text = page.extract_text()
-        if text:
-            raw_text += f"\n[Page {page_num + 1}]\n{text}"
-    
-    if not raw_text.strip():
-        raise HTTPException(status_code=400, detail="No text could be extracted from this PDF")
-    
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=1000,
-        chunk_overlap=200,
-        length_function=len,
+
+@app.get("/ready")
+def ready():
+    with pool().connection() as db:
+        db.execute('SELECT state FROM "Document" LIMIT 0')
+    if not cache.get("worker-alive"):
+        raise HTTPException(503, "worker_unavailable")
+    return {"status": "ready"}
+
+
+@app.get("/metrics", dependencies=[Depends(service)])
+def metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+@app.post("/process-pdf", status_code=202)
+def upload(file: UploadFile, user: Owner):
+    data = file.file.read(4 * 1024 * 1024 + 1)
+    if len(data) > 4 * 1024 * 1024:
+        raise HTTPException(413, "too_large")
+    if file.content_type != "application/pdf" or not data.startswith(b"%PDF-"):
+        raise HTTPException(400, "invalid_pdf")
+    return register(
+        user, (file.filename or "upload.pdf").replace("\x00", "")[:180], data
     )
-    chunks = text_splitter.split_text(raw_text)
-    
-    print(f"\n--- PDF Processing Complete ---")
-    print(f"Pages: {len(pdf_reader.pages)}")
-    print(f"Total characters: {len(raw_text)}")
-    print(f"Total chunks: {len(chunks)}")
-    print(f"-------------------------------\n")
-    
-    document_id = file.filename.replace(".pdf", "").replace(" ", "_")
-    stored_chunks = embed_and_store(chunks, document_id)
-    
-    print(f"\n--- Embedding Complete ---")
-    print(f"Stored {stored_chunks} chunks in ChromaDB")
-    print(f"Document ID: {document_id}")
-    print(f"--------------------------\n")
-    
-    return {
-        "filename": file.filename,
-        "document_id": document_id,
-        "pages": len(pdf_reader.pages),
-        "total_chunks": stored_chunks,
-        "preview": chunks[0][:200] if chunks else ""
-    }
+
+
+def owned(user, key, columns):
+    with pool().connection() as db:
+        row = db.execute(
+            f'SELECT {columns} FROM "Document" WHERE "userId"=%s AND "documentId"=%s',
+            (user, key),
+        ).fetchone()
+    if not row:
+        raise HTTPException(404, "not_found")
+    return row
+
+
+@app.get("/jobs/{key}")
+def status(key: str, user: Owner):
+    return owned(user, key, STATUS)
+
+
+class Question(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    question: str = Field(min_length=1, max_length=1500, pattern=r"^[^\x00]+$")
+    document_id: str = Field(min_length=1, max_length=200)
+    page: int | None = Field(default=None, ge=1, le=120)
+
+
+def retrieve(q, user):
+    row = owned(user, q.document_id, "id,state,version")
+    if row["state"] != "ready" or row["version"] != INDEX_VERSION:
+        raise HTTPException(409, "not_indexed")
+    key = (
+        "rank:"
+        + hashlib.sha256(
+            json.dumps(
+                [user, row["id"], INDEX_VERSION, MODE, q.page, q.question]
+            ).encode()
+        ).hexdigest()
+    )
+    # Store only indices and scores. Deletion makes this key unreachable immediately.
+    cached = cache.get(key)
+    data = owned(user, q.document_id, "chunks" if cached else "chunks,vectors")
+    chunks = data["chunks"]
+    if cached:
+        hits.inc()
+        return row["id"], [
+            dict(**chunks[h["chunk_index"]], **h) for h in json.loads(cached)
+        ]
+    with (
+        seconds.labels("retrieval").time(),
+        tracer.start_as_current_span("retrieve", record_exception=False),
+    ):
+        found = search(
+            q.question,
+            chunks,
+            np.frombuffer(data["vectors"], "<f4").reshape(len(chunks), -1),
+            MODE,
+            q.page,
+        )
+    cache.setex(
+        key,
+        300,
+        json.dumps(
+            [{k: h[k] for k in ("chunk_index", "score", "similarity")} for h in found]
+        ),
+    )
+    return row["id"], found
+
 
 @app.post("/query")
-async def query(request: dict):
-    question = request.get("question")
-    document_id = request.get("document_id")
-    
-    if not question:
-        raise HTTPException(status_code=400, detail="Question is required")
-    
-    result = gemini_client.models.embed_content(
-        model="models/gemini-embedding-001",
-        contents=question,
-    )
-    question_embedding = result.embeddings[0].values
-    
-    collection = chroma_client.get_or_create_collection(name="documents")
-    
-    where_filter = {"document_id": document_id} if document_id else None
-    
-    results = collection.query(
-        query_embeddings=[question_embedding],
-        n_results=5,
-        where=where_filter,
-    )
-    
-    chunks = results["documents"][0]
-    metadatas = results["metadatas"][0]
-    distances = results["distances"][0]
-    
-    print(f"\n--- Query Results ---")
-    print(f"Question: {question}")
-    print(f"Top {len(chunks)} chunks found")
-    print(f"Distances: {distances}")
-    print(f"--------------------\n")
-    
-    return {
-        "question": question,
-        "chunks": [
-            {
-                "text": chunk,
-                "metadata": metadata,
-                "distance": distance
-            }
-            for chunk, metadata, distance in zip(chunks, metadatas, distances)
-        ]
-    }
+def query(q: Question, user: Owner):
+    return {"chunks": retrieve(q, user)[1]}
+
+
+def answer_events(q, user, key, found):
+    with (
+        seconds.labels("answer").time(),
+        tracer.start_span("answer", record_exception=False),
+    ):
+        text = ""
+        for event in generate(q.question, found):
+            if "text" in event:
+                text += event["text"]
+                yield event
+            else:
+                meta = event
+        if not text.strip():
+            raise RuntimeError("empty_answer")
+        usage = meta["usage"]
+        calls.inc(usage["calls"])
+        tokens.inc(usage.get("totalTokenCount", 0))
+        if text.strip() == "INSUFFICIENT":
+            meta["sources"] = []
+        message = str(uuid.uuid4())
+        with pool().connection() as db:
+            db.execute(
+                """INSERT INTO "Message"(id,"documentId","userId",role,content,"createdAt")
+            VALUES (%s,%s,%s,'user',%s,clock_timestamp())""",
+                (str(uuid.uuid4()), key, user, q.question),
+            )
+            db.execute(
+                """INSERT INTO "Message"(id,"documentId","userId",role,content,sources,answered,usage,"createdAt")
+            VALUES (%s,%s,%s,'assistant',%s,%s,%s,%s,clock_timestamp()+interval '1 millisecond')""",
+                (
+                    message,
+                    key,
+                    user,
+                    text,
+                    Jsonb(meta["sources"]),
+                    bool(meta["sources"]),
+                    Jsonb(usage),
+                ),
+            )
+        yield {"id": message, **meta}
+
 
 @app.post("/ask")
-async def ask(request: dict):
-    question = request.get("question")
-    document_id = request.get("document_id")
-    
-    if not question or not document_id:
-        raise HTTPException(status_code=400, detail="question and document_id are required")
-    
-    # Embed the question
-    result = gemini_client.models.embed_content(
-        model="models/gemini-embedding-001",
-        contents=question,
-    )
-    question_embedding = result.embeddings[0].values
-    
-    # Retrieve relevant chunks
-    collection = chroma_client.get_or_create_collection(name="documents")
-    results = collection.query(
-        query_embeddings=[question_embedding],
-        n_results=5,
-        where={"document_id": document_id},
-    )
-    
-    chunks = results["documents"][0]
-    
-    if not chunks:
-        raise HTTPException(status_code=404, detail="No relevant content found for this document")
-    
-    # Construct prompt
-    context = "\n\n".join([f"Excerpt {i+1}:\n{chunk}" for i, chunk in enumerate(chunks)])
-    
-    prompt = f"""You are ContextQ, an AI assistant that answers questions using ONLY the provided document excerpts.
+def ask(q: Question, user: Owner):
+    events = list(answer_events(q, user, *retrieve(q, user)))
+    return {"answer": "".join(e.get("text", "") for e in events), **events[-1]}
 
-Document excerpts:
-{context}
-
-Question:
-{question}
-
-Instructions:
-- Use Markdown formatting.
-- Use headings (##) when appropriate.
-- Keep paragraphs short (2-3 sentences max).
-- Use bullet points whenever listing information.
-- Use numbered lists for steps.
-- Bold important terms.
-- Never write one giant paragraph.
-- Do not invent information.
-- If the answer is not contained in the excerpts, clearly say so.
-
-Answer:
-"""
-    
-    # Call Gemini
-    response = gemini_client.models.generate_content(
-        model="gemini-flash-latest",
-        contents=prompt,
-    )
-    
-    answer = response.text
-    
-    print(f"\n--- Q&A Complete ---")
-    print(f"Question: {question}")
-    print(f"Answer preview: {answer[:200]}")
-    print(f"--------------------\n")
-    
-    return {
-        "question": question,
-        "answer": answer,
-        "chunks_used": len(chunks),
-        "sources": [{"text": chunk[:200], "chunk_index": i} for i, chunk in enumerate(chunks)]
-    }
 
 @app.post("/ask-stream")
-async def ask_stream(request: dict):
-    question = request.get("question")
-    document_id = request.get("document_id")
+def stream(q: Question, user: Owner):
+    key, found = retrieve(q, user)
 
-    if not question or not document_id:
-        raise HTTPException(status_code=400, detail="question and document_id are required")
-
-    result = gemini_client.models.embed_content(
-        model = "models/gemini-embedding-001",
-        contents = question,
-    )
-    question_embedding = result.embeddings[0].values
-
-    collection = chroma_client.get_or_create_collection(name="documents")
-    results = collection.query(
-        query_embeddings=[question_embedding],
-        n_results=5,
-        where={"document_id": document_id},
-    )
-
-    chunks = results["documents"][0]
-
-    if not chunks:
-        raise HTTPException(status_code=404, detail="No relevant content found")
-
-    context = "\n\n".join([f"Excerpt {i+1}:\n{chunk}" for i, chunk in enumerate(chunks)])
-
-    prompt = f"""You are a helpful assistant that answers questions based on the provided document excerpts.
-
-Document excerpts:
-{context}
-
-Question: {question}
-
-Answer the question based on the provided excerpts. If the answer cannot be found in the excerpts, say so clearly."""
-
-    async def generate():
-        async for chunk in await gemini_client.aio.models.generate_content_stream(
-            model="gemini-flash-latest",
-            contents=prompt,
-        ):
-            if chunk.text:
-                data = json.dumps({"text": chunk.text})
-                yield f"data: {data}\n\n"
-        yield "data: [DONE]\n\n"
+    def frames():
+        try:
+            for event in answer_events(q, user, key, found):
+                yield "data: " + json.dumps(event) + "\n\n"
+            yield "data: [DONE]\n\n"
+        except Exception:
+            log("answer_failed")
+            yield 'data: {"error":"answer_failed"}\n\n'
 
     return StreamingResponse(
-        generate(),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",
-        }
+        frames(), media_type="text/event-stream", headers={"X-Accel-Buffering": "no"}
     )
