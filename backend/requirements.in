@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+langchain-text-splitters
+pypdf
+numpy
+onnxruntime
+tokenizers
+celery[redis]
+psycopg[binary,pool]
+prometheus-client
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+httpx
